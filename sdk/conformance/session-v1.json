@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "denials": [
+    {
+      "operation": "ungranted",
+      "arguments": {},
+      "error": "unauthorized_capability"
+    },
+    {
+      "operation": "selected",
+      "arguments": {
+        "path": "synthetic"
+      },
+      "error": "invalid_arguments"
+    },
+    {
+      "operation": "selected",
+      "arguments": null,
+      "error": "invalid_arguments"
+    }
+  ],
+  "terminal_payloads": [
+    "{\"capability\":\"fixture.one\",\"arguments\":{},\"arguments\":{}}",
+    "{\"capability\":\"fixture.one\"",
+    "{\"capability\":\"fixture.one\",\"arguments\":[]}"
+  ]
+}

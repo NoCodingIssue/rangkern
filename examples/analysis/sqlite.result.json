@@ -1,0 +1,119 @@
+{
+  "analysis_version": 1,
+  "packet_id": "ff10dcdd3c9d5c40d1826f2b4adbaa248d4f33d6ad0a493215db1998d7a60bfb",
+  "descriptor": {
+    "sdk_version": 1,
+    "adapter_id": "sqlite-cli",
+    "adapter_version": "1.0.0",
+    "application_id": "sqlite",
+    "application_versions": {
+      "min": "3.37.0",
+      "max": "3.37.0"
+    },
+    "profile": "external_cli",
+    "protocol": {
+      "kind": "adapter_transport",
+      "versions": [
+        "1"
+      ]
+    },
+    "platforms": [
+      {
+        "os": "macos",
+        "arch": "x86_64"
+      }
+    ],
+    "resources": {
+      "timeout_ms": 1000,
+      "stdin_bytes": 16,
+      "stdout_bytes": 512,
+      "stderr_bytes": 512
+    },
+    "session": {
+      "mode": "none"
+    },
+    "capabilities": [
+      {
+        "id": "sqlite-cli.database.count",
+        "version": 1,
+        "description": "Count attached databases in a read only session.",
+        "behavior": "read_only",
+        "input": [],
+        "output": [
+          {
+            "name": "database_count",
+            "required": true,
+            "shape": {
+              "type": "integer",
+              "min": 0,
+              "max": 4096
+            }
+          }
+        ],
+        "permissions": [
+          "filesystem_read"
+        ],
+        "isolation": [
+          "filesystem"
+        ],
+        "errors": [
+          {
+            "code": "scope_unavailable",
+            "description": "The approved scope is unavailable."
+          }
+        ]
+      }
+    ],
+    "documentation": [
+      "REVIEW.md"
+    ]
+  },
+  "operations": [
+    {
+      "capability": "sqlite-cli.database.count",
+      "status": "proposed",
+      "claim": "evidence_backed_proposal",
+      "behavior": "read_only",
+      "citations": [
+        {
+          "evidence_id": "database-list",
+          "first_line": 1,
+          "last_line": 1
+        },
+        {
+          "evidence_id": "readonly-option",
+          "first_line": 1,
+          "last_line": 2
+        },
+        {
+          "evidence_id": "open-default",
+          "first_line": 1,
+          "last_line": 3
+        }
+      ],
+      "implementation_requirements": [
+        "select_existing_database",
+        "open_read_only",
+        "reset_user_init",
+        "count_database_rows"
+      ],
+      "unsupported_features": [
+        "arbitrary_paths",
+        "raw_output",
+        "runtime_execution"
+      ],
+      "uncertainties": [
+        "verify_user_init_isolation",
+        "verify_sidecar_file_policy"
+      ],
+      "conformance_tests": [
+        "verify_reviewed_tool_identity",
+        "verify_scope_before_use",
+        "reject_unknown_arguments",
+        "no_paths_in_result",
+        "no_filesystem_writes"
+      ],
+      "review_status": "required"
+    }
+  ]
+}

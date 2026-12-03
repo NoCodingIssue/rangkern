@@ -1,0 +1,49 @@
+{
+  "evidence_version": 1,
+  "application": {
+    "id": "blender",
+    "namespace": "blender",
+    "version": "3.6.23",
+    "profile": "authenticated_local_ipc"
+  },
+  "language": "python",
+  "evidence": [
+    {
+      "id": "frame-api",
+      "kind": "api_documentation",
+      "source": "blender-3.6/scene-frame-set.txt",
+      "version": "3.6.23",
+      "source_line": 1,
+      "content": "Scene.frame_set takes an integer frame and updates animated data immediately. This pilot restricts the operation to the integral playhead.",
+      "omissions": [
+        "no_rollback_guarantee"
+      ]
+    },
+    {
+      "id": "fixture-scope",
+      "kind": "source_excerpt",
+      "source": "connectors/blender/connector.py",
+      "version": "3.6.23",
+      "source_line": 1,
+      "content": "The frame handler checks a local, empty and unsaved scene and rejects animation, links, and frame and dependency callbacks before calling frame_set.",
+      "omissions": [
+        "no_user_consent_or_publisher_proof"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "capability": "blender.timeline.frame.set",
+      "behavior": "mutating",
+      "permissions": [],
+      "isolation": [],
+      "evidence": [
+        "frame-api",
+        "fixture-scope"
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    "trusted_peer_and_human_consent"
+  ]
+}

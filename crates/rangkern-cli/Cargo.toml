@@ -1,0 +1,20 @@
+[package]
+name = "rangkern-cli"
+description = "Local CLI and MCP server for the Rangkern integration framework"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "rangkern"
+path = "src/main.rs"
+
+[dependencies]
+rangkern-core = { path = "../rangkern-core" }
+serde = "1"
+serde_json = "1"
+
+[[example]]
+name = "rangkern-bridge-bench"
+path = "../../benchmarks/bridge.rs"

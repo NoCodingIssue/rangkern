@@ -1,0 +1,124 @@
+// Rangkern functional connector. An independently authorized backend must be provided.
+#![allow(dead_code)]
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Scope {
+    Directory,
+    File,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct Invocation {
+    pub binding: &'static str,
+    pub scope: Scope,
+    pub timeout_ms: u32,
+    pub stdout_bytes: usize,
+    pub stderr_bytes: usize,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum Error {
+    UnknownCapability,
+    InvalidArguments,
+    NotImplemented,
+    ScopeUnavailable,
+    Timeout,
+    OutputLimit,
+    BackendFailed,
+    InvalidOutput,
+    ResultLimit,
+}
+
+impl Error {
+    pub fn code(self) -> &'static str {
+        match self {
+            Self::UnknownCapability => "unknown_capability",
+            Self::InvalidArguments => "invalid_arguments",
+            Self::NotImplemented => "not_implemented",
+            Self::ScopeUnavailable => "scope_unavailable",
+            Self::Timeout => "timeout",
+            Self::OutputLimit => "output_limit",
+            Self::BackendFailed => "backend_failed",
+            Self::InvalidOutput => "invalid_output",
+            Self::ResultLimit => "result_limit",
+        }
+    }
+}
+
+#[derive(Debug, Eq, PartialEq)]
+pub struct Record {
+    pub field: &'static str,
+    pub count: u32,
+}
+
+enum Decoder {
+    NulRecords,
+    SingleTaggedLine { prefix: &'static str, suffix: &'static str },
+}
+
+struct Operation {
+    call: Invocation,
+    stdin_bytes: usize,
+    decoder: Decoder,
+    field: &'static str,
+    min: u32,
+    max: u32,
+}
+
+pub fn dispatch(
+    capability: &str,
+    arguments: &[u8],
+    backend: impl FnOnce(Invocation) -> Result<Vec<u8>, Error>,
+) -> Result<Record, Error> {
+    let operation = select(capability)?;
+    if arguments.len() > operation.stdin_bytes || !empty_json_object(arguments) {
+        return Err(Error::InvalidArguments);
+    }
+    let output = backend(operation.call)?;
+    if output.len() > operation.call.stdout_bytes {
+        return Err(Error::OutputLimit);
+    }
+    let count = decode(&output, operation.decoder)?;
+    if !(operation.min..=operation.max).contains(&count) {
+        return Err(Error::ResultLimit);
+    }
+    Ok(Record { field: operation.field, count })
+}
+
+fn empty_json_object(bytes: &[u8]) -> bool {
+    let mut non_whitespace = bytes.iter().copied()
+        .filter(|byte| !matches!(byte, b' ' | b'\t' | b'\r' | b'\n'));
+    non_whitespace.next() == Some(b'{')
+        && non_whitespace.next() == Some(b'}')
+        && non_whitespace.next().is_none()
+}
+
+fn decode(bytes: &[u8], decoder: Decoder) -> Result<u32, Error> {
+    match decoder {
+        Decoder::NulRecords => {
+            if bytes.is_empty() {
+                return Ok(0);
+            }
+            let records = bytes.strip_suffix(&[0]).ok_or(Error::InvalidOutput)?;
+            let mut count = 0;
+            for record in records.split(|byte| *byte == 0) {
+                if record.is_empty() {
+                    return Err(Error::InvalidOutput);
+                }
+                count += 1;
+            }
+            Ok(count)
+        }
+        Decoder::SingleTaggedLine { prefix, suffix } => {
+            let line = std::str::from_utf8(bytes).map_err(|_| Error::InvalidOutput)?;
+            let value = line.strip_suffix('\n')
+                .and_then(|line| line.strip_prefix(prefix))
+                .and_then(|line| line.strip_suffix(suffix))
+                .ok_or(Error::InvalidOutput)?;
+            if value.is_empty() || value.chars().any(char::is_control) {
+                return Err(Error::InvalidOutput);
+            }
+            Ok(1)
+        }
+    }
+}

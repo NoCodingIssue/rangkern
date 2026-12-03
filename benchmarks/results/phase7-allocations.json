@@ -1,0 +1,439 @@
+{
+  "version": {
+    "baseline": {
+      "malloc": 13,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 7,
+      "requested_bytes": 8324
+    },
+    "fat": {
+      "malloc": 13,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 7,
+      "requested_bytes": 8303
+    },
+    "optimized": {
+      "malloc": 13,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 7,
+      "requested_bytes": 8309
+    }
+  },
+  "help": {
+    "baseline": {
+      "malloc": 13,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 7,
+      "requested_bytes": 8321
+    },
+    "fat": {
+      "malloc": 13,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 7,
+      "requested_bytes": 8300
+    },
+    "optimized": {
+      "malloc": 13,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 7,
+      "requested_bytes": 8306
+    }
+  },
+  "doctor": {
+    "baseline": {
+      "malloc": 15,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 9,
+      "requested_bytes": 8447
+    },
+    "fat": {
+      "malloc": 15,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 9,
+      "requested_bytes": 8426
+    },
+    "optimized": {
+      "malloc": 15,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 9,
+      "requested_bytes": 8432
+    }
+  },
+  "echo": {
+    "baseline": {
+      "malloc": 24,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 18,
+      "requested_bytes": 9281
+    },
+    "fat": {
+      "malloc": 24,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 18,
+      "requested_bytes": 9260
+    },
+    "optimized": {
+      "malloc": 24,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 18,
+      "requested_bytes": 9266
+    }
+  },
+  "host_json": {
+    "baseline": {
+      "malloc": 23,
+      "calloc": 138,
+      "realloc": 3,
+      "free": 15,
+      "requested_bytes": 17605
+    },
+    "fat": {
+      "malloc": 23,
+      "calloc": 138,
+      "realloc": 3,
+      "free": 15,
+      "requested_bytes": 17584
+    },
+    "optimized": {
+      "malloc": 23,
+      "calloc": 138,
+      "realloc": 3,
+      "free": 15,
+      "requested_bytes": 17590
+    }
+  },
+  "git_info": {
+    "baseline": {
+      "malloc": 40,
+      "calloc": 140,
+      "realloc": 1,
+      "free": 36,
+      "requested_bytes": 9068
+    },
+    "fat": {
+      "malloc": 40,
+      "calloc": 140,
+      "realloc": 1,
+      "free": 36,
+      "requested_bytes": 9047
+    },
+    "optimized": {
+      "malloc": 40,
+      "calloc": 140,
+      "realloc": 1,
+      "free": 36,
+      "requested_bytes": 9053
+    }
+  },
+  "media_small": {
+    "baseline": {
+      "malloc": 27,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 21,
+      "requested_bytes": 8810
+    },
+    "fat": {
+      "malloc": 27,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 21,
+      "requested_bytes": 8789
+    },
+    "optimized": {
+      "malloc": 27,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 21,
+      "requested_bytes": 8795
+    }
+  },
+  "sdk_bytecap": {
+    "baseline": {
+      "malloc": 1590,
+      "calloc": 138,
+      "realloc": 78,
+      "free": 1584,
+      "requested_bytes": 482709
+    },
+    "fat": {
+      "malloc": 1590,
+      "calloc": 138,
+      "realloc": 78,
+      "free": 1584,
+      "requested_bytes": 482688
+    },
+    "optimized": {
+      "malloc": 1590,
+      "calloc": 138,
+      "realloc": 78,
+      "free": 1584,
+      "requested_bytes": 482694
+    }
+  },
+  "generate_analyze": {
+    "baseline": {
+      "malloc": 2869,
+      "calloc": 138,
+      "realloc": 156,
+      "free": 2863,
+      "requested_bytes": 778787
+    },
+    "fat": {
+      "malloc": 2869,
+      "calloc": 138,
+      "realloc": 156,
+      "free": 2863,
+      "requested_bytes": 778766
+    },
+    "optimized": {
+      "malloc": 2869,
+      "calloc": 138,
+      "realloc": 156,
+      "free": 2863,
+      "requested_bytes": 778772
+    }
+  },
+  "native_recipe_plan": {
+    "baseline": {
+      "malloc": 299,
+      "calloc": 138,
+      "realloc": 33,
+      "free": 293,
+      "requested_bytes": 41747
+    },
+    "fat": {
+      "malloc": 299,
+      "calloc": 138,
+      "realloc": 33,
+      "free": 293,
+      "requested_bytes": 41726
+    },
+    "optimized": {
+      "malloc": 299,
+      "calloc": 138,
+      "realloc": 33,
+      "free": 293,
+      "requested_bytes": 41732
+    }
+  },
+  "functional_wide_emit": {
+    "baseline": {
+      "malloc": 66710,
+      "calloc": 138,
+      "realloc": 801,
+      "free": 66704,
+      "requested_bytes": 8820031
+    },
+    "fat": {
+      "malloc": 66710,
+      "calloc": 138,
+      "realloc": 801,
+      "free": 66704,
+      "requested_bytes": 8820010
+    },
+    "optimized": {
+      "malloc": 58382,
+      "calloc": 138,
+      "realloc": 799,
+      "free": 58376,
+      "requested_bytes": 7887138
+    }
+  },
+  "functional_wide_verify": {
+    "baseline": {
+      "malloc": 66722,
+      "calloc": 138,
+      "realloc": 825,
+      "free": 66716,
+      "requested_bytes": 9869712
+    },
+    "fat": {
+      "malloc": 66722,
+      "calloc": 138,
+      "realloc": 825,
+      "free": 66716,
+      "requested_bytes": 9869691
+    },
+    "optimized": {
+      "malloc": 58393,
+      "calloc": 138,
+      "realloc": 812,
+      "free": 58387,
+      "requested_bytes": 8412659
+    }
+  },
+  "git_index-count_10000": {
+    "baseline": {
+      "malloc": 36,
+      "calloc": 140,
+      "realloc": 1,
+      "free": 32,
+      "requested_bytes": 809054
+    },
+    "fat": {
+      "malloc": 36,
+      "calloc": 140,
+      "realloc": 1,
+      "free": 32,
+      "requested_bytes": 809033
+    },
+    "optimized": {
+      "malloc": 36,
+      "calloc": 140,
+      "realloc": 1,
+      "free": 32,
+      "requested_bytes": 809039
+    }
+  },
+  "prepare_small": {
+    "baseline": {
+      "malloc": 252,
+      "calloc": 138,
+      "realloc": 20,
+      "free": 246,
+      "requested_bytes": 61748
+    },
+    "fat": {
+      "malloc": 252,
+      "calloc": 138,
+      "realloc": 20,
+      "free": 246,
+      "requested_bytes": 61727
+    },
+    "optimized": {
+      "malloc": 252,
+      "calloc": 138,
+      "realloc": 20,
+      "free": 246,
+      "requested_bytes": 61733
+    }
+  },
+  "review_small": {
+    "baseline": {
+      "malloc": 638,
+      "calloc": 138,
+      "realloc": 61,
+      "free": 632,
+      "requested_bytes": 125450
+    },
+    "fat": {
+      "malloc": 638,
+      "calloc": 138,
+      "realloc": 61,
+      "free": 632,
+      "requested_bytes": 125429
+    },
+    "optimized": {
+      "malloc": 638,
+      "calloc": 138,
+      "realloc": 61,
+      "free": 632,
+      "requested_bytes": 125435
+    }
+  },
+  "mcp_idle": {
+    "baseline": {
+      "malloc": 17,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 9,
+      "requested_bytes": 16699
+    },
+    "fat": {
+      "malloc": 17,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 9,
+      "requested_bytes": 16678
+    },
+    "optimized": {
+      "malloc": 17,
+      "calloc": 138,
+      "realloc": 1,
+      "free": 9,
+      "requested_bytes": 16684
+    }
+  },
+  "mcp_echo_300": {
+    "baseline": {
+      "malloc": 37218,
+      "calloc": 138,
+      "realloc": 3602,
+      "free": 37210,
+      "requested_bytes": 6002122
+    },
+    "fat": {
+      "malloc": 37218,
+      "calloc": 138,
+      "realloc": 3602,
+      "free": 37210,
+      "requested_bytes": 6002101
+    },
+    "optimized": {
+      "malloc": 33919,
+      "calloc": 138,
+      "realloc": 612,
+      "free": 33911,
+      "requested_bytes": 4781956
+    }
+  },
+  "mcp_git_300": {
+    "baseline": {
+      "malloc": 27042,
+      "calloc": 740,
+      "realloc": 2702,
+      "free": 27636,
+      "requested_bytes": 243874158
+    },
+    "fat": {
+      "malloc": 27042,
+      "calloc": 740,
+      "realloc": 2702,
+      "free": 27636,
+      "requested_bytes": 243874137
+    },
+    "optimized": {
+      "malloc": 24043,
+      "calloc": 740,
+      "realloc": 11,
+      "free": 24637,
+      "requested_bytes": 243148566
+    }
+  },
+  "mcp_media_300": {
+    "baseline": {
+      "malloc": 36329,
+      "calloc": 138,
+      "realloc": 3602,
+      "free": 36321,
+      "requested_bytes": 5046619
+    },
+    "fat": {
+      "malloc": 36329,
+      "calloc": 138,
+      "realloc": 3602,
+      "free": 36321,
+      "requested_bytes": 5046598
+    },
+    "optimized": {
+      "malloc": 33330,
+      "calloc": 138,
+      "realloc": 612,
+      "free": 33322,
+      "requested_bytes": 4013351
+    }
+  }
+}

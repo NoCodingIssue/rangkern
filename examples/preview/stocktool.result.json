@@ -1,0 +1,111 @@
+{
+  "analysis_version": 1,
+  "packet_id": "b47fb1d046f0c17f9647fcdddf5015fef0759b81ae9632c690f7612b1700f913",
+  "descriptor": {
+    "sdk_version": 1,
+    "adapter_id": "stocktool",
+    "adapter_version": "1.0.0",
+    "application_id": "stocktool-fixture",
+    "application_versions": {
+      "min": "1.0.0",
+      "max": "1.0.0"
+    },
+    "profile": "external_cli",
+    "protocol": {
+      "kind": "adapter_transport",
+      "versions": [
+        "1"
+      ]
+    },
+    "platforms": [
+      {
+        "os": "macos",
+        "arch": "x86_64"
+      }
+    ],
+    "resources": {
+      "timeout_ms": 1000,
+      "stdin_bytes": 512,
+      "stdout_bytes": 2048,
+      "stderr_bytes": 0
+    },
+    "session": {
+      "mode": "none"
+    },
+    "capabilities": [
+      {
+        "id": "stocktool.count-items",
+        "version": 1,
+        "description": "Count inventory items in a selected report.",
+        "behavior": "read_only",
+        "input": [
+          {
+            "name": "zone",
+            "required": false,
+            "shape": {
+              "type": "enum",
+              "values": [
+                "north",
+                "south"
+              ]
+            }
+          }
+        ],
+        "output": [
+          {
+            "name": "total",
+            "required": true,
+            "shape": {
+              "type": "integer",
+              "min": 0,
+              "max": 10000
+            }
+          }
+        ],
+        "permissions": [
+          "filesystem_read"
+        ],
+        "isolation": [
+          "filesystem"
+        ],
+        "errors": [
+          {
+            "code": "unavailable",
+            "description": "The synthetic data source is unavailable."
+          }
+        ]
+      }
+    ],
+    "documentation": [
+      "QUICKSTART.md"
+    ]
+  },
+  "operations": [
+    {
+      "capability": "stocktool.count-items",
+      "status": "proposed",
+      "claim": "evidence_backed_proposal",
+      "behavior": "read_only",
+      "citations": [
+        {
+          "evidence_id": "help",
+          "first_line": 3,
+          "last_line": 4
+        }
+      ],
+      "implementation_requirements": [
+        "select_read_only_report"
+      ],
+      "unsupported_features": [
+        "runtime_execution"
+      ],
+      "uncertainties": [
+        "verify_selected_report_scope"
+      ],
+      "conformance_tests": [
+        "verify_count_and_no_file_changes"
+      ],
+      "review_status": "required"
+    }
+  ]
+}

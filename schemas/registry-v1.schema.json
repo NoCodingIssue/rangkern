@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rangkern offline registry catalog v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_version", "entries"],
+  "properties": {
+    "registry_version": {"const": 1},
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 64,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["descriptor", "claims", "artifacts"],
+        "properties": {
+          "descriptor": {"$ref": "sdk-descriptor-v1.schema.json"},
+          "claims": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["implementation", "conformance"],
+            "properties": {
+              "implementation": {"enum": ["metadata_only", "implemented", "fixture"]},
+              "conformance": {"enum": ["not_claimed", "claimed"]}
+            }
+          },
+          "artifacts": {
+            "type": "array",
+            "maxItems": 16,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["path", "bytes", "sha256"],
+              "properties": {
+                "path": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]*\\.(?:json|rs|py|md|txt)$"},
+                "bytes": {"type": "integer", "minimum": 0, "maximum": 2097152},
+                "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

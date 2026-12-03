@@ -1,0 +1,28 @@
+{
+  "ir_version": 1,
+  "descriptor_ref": "sdk/examples/document.json",
+  "transport": {
+    "profile": "authenticated_local_ipc",
+    "kind": "application_session",
+    "revision": "1",
+    "selection": "launcher_preconnected_descriptor"
+  },
+  "unsupported_features": ["document_files", "remote_endpoints", "mutation", "production_execution"],
+  "handlers": [
+    {
+      "capability": "document.info",
+      "strategy": "reviewed_fixed_operation",
+      "requirements": ["use_synthetic_input", "return_scalar_record"]
+    },
+    {
+      "capability": "document.statistics",
+      "strategy": "reviewed_fixed_operation",
+      "requirements": ["check_boolean_option", "use_synthetic_input", "return_scalar_record"]
+    }
+  ],
+  "conformance": {
+    "vector_set": "sdk/conformance/session-v1.json",
+    "required_checks": ["descriptor_validation", "grant_selection", "authenticated_transcript", "typed_records", "replay_rejection"]
+  },
+  "review_state": "unreviewed"
+}

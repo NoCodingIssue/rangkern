@@ -1,0 +1,28 @@
+# Blender 3.6 reference connector
+
+The reviewed fixture uses the installed Blender 3.6.23 LTS and its embedded Python 3.10. `connectors/blender/connector.py` wraps `bpy`. The app-independent framing and authentication peer lives in `sdk/python/application_transport.py`. Both modules are inactive on import. The launcher opens a disposable Blender instance with private user directories.
+
+The launcher calls `activate(channel, key, grant)` on Blender's main thread. Activation binds the grant to the current scene and registers a non-persistent timer plus a `load_pre` invalidation hook. Each timer checks the retained scene and current context before doing bounded nonblocking I/O. `stop()` closes the socket, releases the scene reference and removes the timer and hook. Loading a file, changing to a different active scene, expiry, quota and disconnect all end the grant. A future production consent mechanism needs a verified UI and a trusted way to establish these descriptors for the selected application instance. [Application timers](https://docs.blender.org/api/3.6/bpy.app.timers.html) · [Python API threading and context](https://docs.blender.org/api/3.6/info_gotcha.html) · [Scene API](https://docs.blender.org/api/3.6/bpy.types.Scene.html)
+
+The original read-only operation is `blender.scene.info` with `{}`. It counts up to 4,096 scene objects and rejects overflow with `limit_exceeded`, without partial counts. It returns total objects, mesh, armature, camera and light counts, frame start and end, current frame, resolution and percentage, and whether a camera is assigned. The scene is available on success. Render engine is `eevee`, `cycles`, `workbench` or `other`. Version is a numeric dotted Blender 3.6 version. The Rust validator rejects unknown fields, unexpected application text and values outside declared ranges. Object or scene names, paths, tags, custom properties, text blocks and asset locations are outside the result. The handler is read-only. The reference connector exposes no render, load, save, Python evaluation, shell or networking operation.
+
+## Reproduce independently
+
+```sh
+rtk bypass cargo test --release -p rangkern-core --test application_bridge blender::installed_blender_reference -- --exact --ignored --nocapture
+rtk bypass cargo test --release -p rangkern-core --test application_bridge blender::installed_blender_interactive -- --exact --ignored --nocapture
+```
+
+The first test starts only background instances. The second explicitly opens a separate disposable GUI process on Monterey. Both use the installed app at its standard path, factory startup, disabled script auto-execution, private temporary user directories and one reviewed fixture script. Synthetic scene setup and lifecycle changes are in the fixture script, outside the operation. The script compares independent bpy counts and settings against the authenticated result. The GUI test uses Blender's timer event loop. No rendering is requested. No user-consent UX, general responsiveness guarantee or production activation follows from either test. [Application bridge threat model](THREAT_MODEL.md)
+
+## Scoped playhead fixture
+
+Phase 7G keeps the existing scene summary and tests it under a separate read-only application approval. An independent mutation approval permits `blender.timeline.frame.set` on one empty, local, unsaved scene. The generated operation record validates the exact `{ "frame": 120 }` argument and typed result fields. The test interval is 10–120 inclusive. The first approved operation from frame 7 returns `{ "previous_frame": 7, "current_frame": 120, "changed": true }`. A request for the current frame returns `changed: false` without evaluating the scene again. An out-of-range frame returns `scope_violation`.
+
+The handler runs on the main thread and checks the empty scene profile immediately before `scene.frame_set`. It rejects objects, linked data, script/text and action data, non-integral subframes, a world, compositor nodes, sequencer, rigid bodies and the checked animation, dependency graph and frame callbacks. The fixture starts with factory settings and disabled file script auto-execution. The guard is purposefully conservative and does not certify arbitrary scenes. Changing a frame can evaluate animation, drivers, constraints, handlers, simulations and dependencies in other scenes. Restoring a frame does not promise reversal of evaluation effects. [Blender scene API](https://docs.blender.org/api/3.6/bpy.types.Scene.html)
+
+The tests compare independent bpy queries and fixture file snapshots. The load test intentionally saves a copy inside its temporary root and verifies the real file-load hook. Fixtures compare watched scene fields and file state. They do not establish OS sandboxing or production user consent. [Session authorization](SESSION_AUTHORIZATION.md) · [Independent conformance](CONFORMANCE.md)
+
+## Phase 7H manual read-only fixture
+
+A separate factory-started Blender instance presents an application-side Rangkern panel. It binds the request to that disposable scene before accepting a decision. Approve and reject are explicit, and revoke is shown only for an active grant. The independent driver waits for a real decision before sending the key or requesting scene info. The GUI smoke test opens the panel and verifies that client disconnect and premature data close the pending session. The manual run independently verified rejection, the authenticated read, explicit revocation and subsequent denial. See the complete user steps before repeating it. [Manual acceptance](PHASE_7H.md#manual-acceptance-checkpoint)

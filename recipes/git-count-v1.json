@@ -1,0 +1,59 @@
+{
+  "recipe_version": 1,
+  "id": "cached-record-count",
+  "revision": 1,
+  "profile": "external_cli",
+  "application_id": "git",
+  "application_version": "2.37.1",
+  "capability": "git-cli.index.count",
+  "capability_version": 1,
+  "status": "implementation_available",
+  "behavior": "read_only",
+  "binding": "git-fixture-v1",
+  "scope": "directory",
+  "arguments": "empty_record",
+  "permissions": [
+    "filesystem_read"
+  ],
+  "isolation": [
+    "filesystem"
+  ],
+  "decoder": {
+    "kind": "nul_records"
+  },
+  "result": {
+    "field": "entry_count",
+    "min": 0,
+    "max": 4096
+  },
+  "limits": {
+    "timeout_ms": 1000,
+    "stdin_bytes": 16,
+    "stdout_bytes": 512,
+    "stderr_bytes": 512
+  },
+  "evidence": [
+    "cached-option",
+    "nul-output"
+  ],
+  "errors": [
+    "unknown_capability",
+    "invalid_arguments",
+    "not_implemented",
+    "scope_unavailable",
+    "timeout",
+    "output_limit",
+    "backend_failed",
+    "invalid_output",
+    "result_limit"
+  ],
+  "checks": [
+    "exact_binding",
+    "independent_oracle",
+    "typed_success",
+    "scope_rejection",
+    "timeout_cleanup",
+    "bounded_output",
+    "no_scope_writes"
+  ]
+}

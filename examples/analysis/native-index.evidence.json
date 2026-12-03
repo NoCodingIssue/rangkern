@@ -1,0 +1,61 @@
+{
+  "evidence_version": 1,
+  "application": {
+    "id": "git",
+    "namespace": "gitnative",
+    "version": "2.37.1",
+    "profile": "native_in_process"
+  },
+  "language": "rust",
+  "evidence": [
+    {
+      "id": "cached-option",
+      "kind": "structured_api",
+      "source": "observations/git-native-v2.txt",
+      "version": "2.37.1",
+      "source_line": 1,
+      "content": "fixture=sha1-v2-with-merge-stages\ngit_stage_records=7\ngit_distinct_paths=5\nrangkern_index_records=7\n",
+      "omissions": [
+        "no_repository_layout_guarantees"
+      ]
+    },
+    {
+      "id": "native-index-policy",
+      "kind": "source_excerpt",
+      "source": "docs/PHASE_5C.md",
+      "version": null,
+      "source_line": 29,
+      "content": "The parser handles standard SHA-1 layout, v2 fixed fields, canonical modes, bytewise path ordering, stage ordering, the extended-flag restriction, the long-path length sentinel, the NUL terminator and zero padding. It rejects duplicates, stage-zero and unmerged entries mixed under one path, invalid components, and declared counts inconsistent with decoded records. It verifies `IEOT` offsets and block counts against sequential entry boundaries and checks `EOIE` location and extension-header checksum. Other uppercase optional extensions such as `TREE`, `REUC`, `UNTR` and `FSMN` are bounded opaque payloads. Their framing is validated, and their internal cache semantics are outside the report. Unknown required extensions, `link` split indexes, `sdir` sparse indexes, sparse directory modes, versions 3 and 4, alternate hash formats, linked-worktree redirection and bare layouts fail closed.",
+      "omissions": [
+        "no_worktree_status"
+      ]
+    },
+    {
+      "id": "observed-version",
+      "kind": "application_version",
+      "source": "git/version.txt",
+      "version": "2.37.1",
+      "source_line": 1,
+      "content": "git version 2.37.1 (Apple Git-137.1)\n",
+      "omissions": []
+    }
+  ],
+  "candidates": [
+    {
+      "capability": "gitnative.index.count",
+      "behavior": "read_only",
+      "permissions": [
+        "filesystem_read"
+      ],
+      "isolation": [],
+      "evidence": [
+        "cached-option",
+        "native-index-policy"
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    "independent_index_record_equivalence",
+    "static_source_and_registration_review"
+  ]
+}

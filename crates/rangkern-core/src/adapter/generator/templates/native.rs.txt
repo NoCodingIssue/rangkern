@@ -1,0 +1,33 @@
+
+#[derive(Clone, Copy)]
+pub struct Request(());
+
+impl Request {
+    pub const fn empty() -> Self {
+        Self(())
+    }
+
+    pub fn validate(value: Option<&serde_json::Value>) -> Option<Self> {
+        value?.as_object()?.is_empty().then_some(Self::empty())
+    }
+}
+
+#[derive(Debug, PartialEq, Eq, serde::Serialize)]
+pub struct Count {
+    pub __RESULT_FIELD__: u32,
+}
+
+/// The reviewed caller must supply the binding for its launcher-held scope.
+pub fn execute<E>(
+    _request: Request,
+    read_count: impl FnOnce() -> Result<u32, E>,
+    limit_error: E,
+) -> Result<Count, E> {
+    let count = read_count()?;
+    if !(MIN_COUNT..=MAX_COUNT).contains(&count) {
+        return Err(limit_error);
+    }
+    Ok(Count {
+        __RESULT_FIELD__: count,
+    })
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "adapter_id": "example",
+  "adapter_version": "1.0.0",
+  "description": "In-tree reference adapter used by controlled transport tests.",
+  "operating_systems": ["macos", "linux"],
+  "architectures": ["x86_64", "aarch64"],
+  "protocol_versions": [1],
+  "transport": "stdio_json",
+  "capabilities": [
+    {
+      "id": "example.echo",
+      "version": 1,
+      "description": "Return the supplied text literally.",
+      "read_only": true,
+      "arguments": [
+        {"name": "text", "type": "string", "required": true, "max_bytes": 65536}
+      ]
+    },
+    {
+      "id": "example.info",
+      "version": 1,
+      "description": "Return the fixture target OS and architecture.",
+      "read_only": true,
+      "arguments": []
+    }
+  ],
+  "required_permissions": [],
+  "execution": {"mode": "one_request_per_process", "isolation": "none"},
+  "resource_limits": {"timeout_ms": 3000, "stdin_bytes": 262144, "stdout_bytes": 4096, "stderr_bytes": 1024}
+}

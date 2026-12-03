@@ -1,0 +1,4 @@
+{
+  "command": "/absolute/path/to/rangkern/target/release/rangkern",
+  "args": ["mcp", "serve"]
+}

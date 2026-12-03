@@ -1,0 +1,194 @@
+{
+  "sdk_version": 1,
+  "adapter_id": "blender",
+  "adapter_version": "1.0.0",
+  "application_id": "blender",
+  "application_versions": {
+    "min": "3.6.23",
+    "max": "3.6.23"
+  },
+  "profile": "authenticated_local_ipc",
+  "protocol": {
+    "kind": "application_session",
+    "versions": [
+      "1"
+    ]
+  },
+  "platforms": [
+    {
+      "os": "macos",
+      "arch": "x86_64"
+    }
+  ],
+  "resources": {
+    "timeout_ms": 1000,
+    "stdin_bytes": 512,
+    "stdout_bytes": 2048,
+    "stderr_bytes": 0
+  },
+  "session": {
+    "mode": "authenticated",
+    "ttl_ms": 30000,
+    "max_requests": 1000
+  },
+  "capabilities": [
+    {
+      "id": "blender.scene.info",
+      "version": 1,
+      "description": "Read a bounded summary of the approved scene.",
+      "behavior": "read_only",
+      "input": [],
+      "output": [
+        {
+          "name": "blender_version",
+          "required": true,
+          "shape": {
+            "type": "string",
+            "max_bytes": 10
+          }
+        },
+        {
+          "name": "scene_available",
+          "required": true,
+          "shape": {
+            "type": "boolean"
+          }
+        },
+        {
+          "name": "objects",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 0,
+            "max": 4096
+          }
+        },
+        {
+          "name": "meshes",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 0,
+            "max": 4096
+          }
+        },
+        {
+          "name": "cameras",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 0,
+            "max": 4096
+          }
+        },
+        {
+          "name": "armatures",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 0,
+            "max": 4096
+          }
+        },
+        {
+          "name": "lights",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 0,
+            "max": 4096
+          }
+        },
+        {
+          "name": "frame_start",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": -1048574,
+            "max": 1048574
+          }
+        },
+        {
+          "name": "frame_end",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": -1048574,
+            "max": 1048574
+          }
+        },
+        {
+          "name": "frame_current",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": -1048574,
+            "max": 1048574
+          }
+        },
+        {
+          "name": "render_engine",
+          "required": true,
+          "shape": {
+            "type": "enum",
+            "values": [
+              "eevee",
+              "cycles",
+              "workbench",
+              "other"
+            ]
+          }
+        },
+        {
+          "name": "resolution_x",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 1,
+            "max": 65536
+          }
+        },
+        {
+          "name": "resolution_y",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 1,
+            "max": 65536
+          }
+        },
+        {
+          "name": "resolution_percentage",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 1,
+            "max": 100
+          }
+        },
+        {
+          "name": "active_camera",
+          "required": true,
+          "shape": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "permissions": [],
+      "isolation": [],
+      "errors": [
+        {
+          "code": "limit_exceeded",
+          "description": "The scene exceeds the object traversal limit."
+        },
+        {
+          "code": "application_unavailable",
+          "description": "The approved scene cannot be read."
+        }
+      ]
+    }
+  ],
+  "documentation": [
+    "docs/BLENDER_CONNECTOR.md"
+  ]
+}

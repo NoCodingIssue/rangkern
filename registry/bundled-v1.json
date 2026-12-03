@@ -1,0 +1,527 @@
+{
+  "registry_version": 1,
+  "entries": [
+    {
+      "descriptor": {
+        "sdk_version": 1,
+        "adapter_id": "blender",
+        "adapter_version": "1.0.0",
+        "application_id": "blender",
+        "application_versions": {
+          "min": "3.6.23",
+          "max": "3.6.23"
+        },
+        "profile": "authenticated_local_ipc",
+        "protocol": {
+          "kind": "application_session",
+          "versions": [
+            "1"
+          ]
+        },
+        "platforms": [
+          {
+            "os": "macos",
+            "arch": "x86_64"
+          }
+        ],
+        "resources": {
+          "timeout_ms": 1000,
+          "stdin_bytes": 512,
+          "stdout_bytes": 2048,
+          "stderr_bytes": 0
+        },
+        "session": {
+          "mode": "authenticated",
+          "ttl_ms": 30000,
+          "max_requests": 1000
+        },
+        "capabilities": [
+          {
+            "id": "blender.scene.info",
+            "version": 1,
+            "description": "Read a bounded summary of the approved scene.",
+            "behavior": "read_only",
+            "input": [],
+            "output": [
+              {
+                "name": "blender_version",
+                "required": true,
+                "shape": {
+                  "type": "string",
+                  "max_bytes": 10
+                }
+              },
+              {
+                "name": "scene_available",
+                "required": true,
+                "shape": {
+                  "type": "boolean"
+                }
+              },
+              {
+                "name": "objects",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 4096
+                }
+              },
+              {
+                "name": "meshes",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 4096
+                }
+              },
+              {
+                "name": "cameras",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 4096
+                }
+              },
+              {
+                "name": "armatures",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 4096
+                }
+              },
+              {
+                "name": "lights",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 4096
+                }
+              },
+              {
+                "name": "frame_start",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": -1048574,
+                  "max": 1048574
+                }
+              },
+              {
+                "name": "frame_end",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": -1048574,
+                  "max": 1048574
+                }
+              },
+              {
+                "name": "frame_current",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": -1048574,
+                  "max": 1048574
+                }
+              },
+              {
+                "name": "render_engine",
+                "required": true,
+                "shape": {
+                  "type": "enum",
+                  "values": [
+                    "eevee",
+                    "cycles",
+                    "workbench",
+                    "other"
+                  ]
+                }
+              },
+              {
+                "name": "resolution_x",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 1,
+                  "max": 65536
+                }
+              },
+              {
+                "name": "resolution_y",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 1,
+                  "max": 65536
+                }
+              },
+              {
+                "name": "resolution_percentage",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 1,
+                  "max": 100
+                }
+              },
+              {
+                "name": "active_camera",
+                "required": true,
+                "shape": {
+                  "type": "boolean"
+                }
+              }
+            ],
+            "permissions": [],
+            "isolation": [],
+            "errors": [
+              {
+                "code": "limit_exceeded",
+                "description": "The scene exceeds the object traversal limit."
+              },
+              {
+                "code": "application_unavailable",
+                "description": "The approved scene cannot be read."
+              }
+            ]
+          }
+        ],
+        "documentation": [
+          "docs/BLENDER_CONNECTOR.md"
+        ]
+      },
+      "claims": {
+        "implementation": "fixture",
+        "conformance": "claimed"
+      },
+      "artifacts": [
+        {
+          "path": "connectors/blender/connector.py",
+          "bytes": 5572,
+          "sha256": "1828755cdac216b06f96dc32b93a43d0326ce9ffc6c08835977afeb9bf70d18e"
+        },
+        {
+          "path": "connectors/blender/timeline.binding.json",
+          "bytes": 491,
+          "sha256": "756d514e01643ed656091e288d2de0b6208acb654a5c9915fbcf8cfd0da60b1d"
+        },
+        {
+          "path": "sdk/examples/blender.json",
+          "bytes": 4119,
+          "sha256": "f03278db4c8dc6d3bc6760938c08f04bff8bfb8ff740f5441af4bea94af2b60a"
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "sdk_version": 1,
+        "adapter_id": "document",
+        "adapter_version": "1.0.0",
+        "application_id": "document-fixture",
+        "application_versions": {
+          "min": "1.0.0",
+          "max": "1.0.0"
+        },
+        "profile": "authenticated_local_ipc",
+        "protocol": {
+          "kind": "application_session",
+          "versions": [
+            "1"
+          ]
+        },
+        "platforms": [
+          {
+            "os": "macos",
+            "arch": "x86_64"
+          }
+        ],
+        "resources": {
+          "timeout_ms": 1000,
+          "stdin_bytes": 512,
+          "stdout_bytes": 2048,
+          "stderr_bytes": 0
+        },
+        "session": {
+          "mode": "authenticated",
+          "ttl_ms": 30000,
+          "max_requests": 1000
+        },
+        "capabilities": [
+          {
+            "id": "document.info",
+            "version": 1,
+            "description": "Count characters and lines in fixed synthetic data.",
+            "behavior": "read_only",
+            "input": [],
+            "output": [
+              {
+                "name": "characters",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 10000
+                }
+              },
+              {
+                "name": "lines",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 10000
+                }
+              }
+            ],
+            "permissions": [],
+            "isolation": [],
+            "errors": []
+          },
+          {
+            "id": "document.statistics",
+            "version": 1,
+            "description": "Count words and include blank lines when requested.",
+            "behavior": "read_only",
+            "input": [
+              {
+                "name": "include_blank_lines",
+                "required": true,
+                "shape": {
+                  "type": "boolean"
+                }
+              }
+            ],
+            "output": [
+              {
+                "name": "words",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 10000
+                }
+              },
+              {
+                "name": "lines",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 10000
+                }
+              }
+            ],
+            "permissions": [],
+            "isolation": [],
+            "errors": []
+          }
+        ],
+        "documentation": [
+          "docs/SDK_DEVELOPMENT.md"
+        ]
+      },
+      "claims": {
+        "implementation": "fixture",
+        "conformance": "claimed"
+      },
+      "artifacts": [
+        {
+          "path": "sdk/examples/document.json",
+          "bytes": 2174,
+          "sha256": "ea3c89185c78b64bb50c08343c7bac441bbdf701bb7cc926768cd64c8ae93e29"
+        },
+        {
+          "path": "sdk/examples/document_service.py",
+          "bytes": 1690,
+          "sha256": "7980bfba6ba1be31129c75ba5e48502b36ac66338692fed3bf7b5f9f007d6c31"
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "sdk_version": 1,
+        "adapter_id": "git-cli",
+        "adapter_version": "1.0.0",
+        "application_id": "git",
+        "application_versions": {
+          "min": "2.37.1",
+          "max": "2.37.1"
+        },
+        "profile": "external_cli",
+        "protocol": {
+          "kind": "adapter_transport",
+          "versions": [
+            "1"
+          ]
+        },
+        "platforms": [
+          {
+            "os": "macos",
+            "arch": "x86_64"
+          }
+        ],
+        "resources": {
+          "timeout_ms": 1000,
+          "stdin_bytes": 16,
+          "stdout_bytes": 512,
+          "stderr_bytes": 512
+        },
+        "session": {
+          "mode": "none"
+        },
+        "capabilities": [
+          {
+            "id": "git-cli.index.count",
+            "version": 1,
+            "description": "Count cached index records in the selected repository.",
+            "behavior": "read_only",
+            "input": [],
+            "output": [
+              {
+                "name": "entry_count",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 4096
+                }
+              }
+            ],
+            "permissions": [
+              "filesystem_read"
+            ],
+            "isolation": [
+              "filesystem"
+            ],
+            "errors": [
+              {
+                "code": "scope_unavailable",
+                "description": "The approved scope is unavailable."
+              }
+            ]
+          }
+        ],
+        "documentation": [
+          "REVIEW.md"
+        ]
+      },
+      "claims": {
+        "implementation": "fixture",
+        "conformance": "claimed"
+      },
+      "artifacts": [
+        {
+          "path": "examples/analysis/git.evidence.json",
+          "bytes": 1519,
+          "sha256": "4e4868d25e88f70ca48bfff23e18e530c6c9070fa4eeefa919383f623272fb97"
+        },
+        {
+          "path": "examples/analysis/git.result.json",
+          "bytes": 2584,
+          "sha256": "9dc7ca05bf2d386d1c03d3202b0d2992c401ff444c62173085d84ec101f6d1c5"
+        },
+        {
+          "path": "recipes/git-count-v1.json",
+          "bytes": 1159,
+          "sha256": "6befa6cd67ebdd42e103225958fb24fa5d4ef8e0af74ba75b4fd43e12b13b772"
+        }
+      ]
+    },
+    {
+      "descriptor": {
+        "sdk_version": 1,
+        "adapter_id": "sqlite-cli",
+        "adapter_version": "1.0.0",
+        "application_id": "sqlite",
+        "application_versions": {
+          "min": "3.37.0",
+          "max": "3.37.0"
+        },
+        "profile": "external_cli",
+        "protocol": {
+          "kind": "adapter_transport",
+          "versions": [
+            "1"
+          ]
+        },
+        "platforms": [
+          {
+            "os": "macos",
+            "arch": "x86_64"
+          }
+        ],
+        "resources": {
+          "timeout_ms": 1000,
+          "stdin_bytes": 16,
+          "stdout_bytes": 512,
+          "stderr_bytes": 512
+        },
+        "session": {
+          "mode": "none"
+        },
+        "capabilities": [
+          {
+            "id": "sqlite-cli.database.count",
+            "version": 1,
+            "description": "Count attached databases in a read only session.",
+            "behavior": "read_only",
+            "input": [],
+            "output": [
+              {
+                "name": "database_count",
+                "required": true,
+                "shape": {
+                  "type": "integer",
+                  "min": 0,
+                  "max": 4096
+                }
+              }
+            ],
+            "permissions": [
+              "filesystem_read"
+            ],
+            "isolation": [
+              "filesystem"
+            ],
+            "errors": [
+              {
+                "code": "scope_unavailable",
+                "description": "The approved scope is unavailable."
+              }
+            ]
+          }
+        ],
+        "documentation": [
+          "REVIEW.md"
+        ]
+      },
+      "claims": {
+        "implementation": "fixture",
+        "conformance": "claimed"
+      },
+      "artifacts": [
+        {
+          "path": "examples/analysis/sqlite.evidence.json",
+          "bytes": 1940,
+          "sha256": "bcb3fd57cf1342e9846ba7c22a8c86d8c5452b7532f61f7f78e71477f1448982"
+        },
+        {
+          "path": "examples/analysis/sqlite.result.json",
+          "bytes": 2739,
+          "sha256": "9ed48103a02fc1563191b2892fdfa0431ca1e70d424176b9a540161965b9b7c4"
+        },
+        {
+          "path": "recipes/sqlite-count-v1.json",
+          "bytes": 1247,
+          "sha256": "ef9fb481c42e6a28a44177b6cca2cc6947d42eef2cedaa680c0030cec2e9b70c"
+        }
+      ]
+    }
+  ]
+}

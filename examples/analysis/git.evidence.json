@@ -1,0 +1,63 @@
+{
+  "evidence_version": 1,
+  "application": {
+    "id": "git",
+    "namespace": "git-cli",
+    "version": "2.37.1",
+    "profile": "external_cli"
+  },
+  "language": "rust",
+  "evidence": [
+    {
+      "id": "cached-option",
+      "kind": "structured_api",
+      "source": "observations/git-cached.txt",
+      "version": "2.37.1",
+      "source_line": 1,
+      "content": "staged_files=3\nworktree_files=4\ncached_records=3\nuntracked_records=0\n",
+      "omissions": [
+        "no_repository_layout_guarantees"
+      ]
+    },
+    {
+      "id": "nul-output",
+      "kind": "structured_api",
+      "source": "observations/git-delimiters.txt",
+      "version": "2.37.1",
+      "source_line": 1,
+      "content": "nul_delimiters=3 embedded_newline_preserved=true index_unchanged=true\n",
+      "omissions": [
+        "no_output_resource_guarantees"
+      ]
+    },
+    {
+      "id": "observed-version",
+      "kind": "application_version",
+      "source": "git/version.txt",
+      "version": "2.37.1",
+      "source_line": 1,
+      "content": "git version 2.37.1 (Apple Git-137.1)\n",
+      "omissions": []
+    }
+  ],
+  "candidates": [
+    {
+      "capability": "git-cli.index.count",
+      "behavior": "read_only",
+      "permissions": [
+        "filesystem_read"
+      ],
+      "isolation": [
+        "filesystem"
+      ],
+      "evidence": [
+        "cached-option",
+        "nul-output"
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    "verify_selected_repository_identity",
+    "verify_supported_index_layouts"
+  ]
+}

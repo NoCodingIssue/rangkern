@@ -1,0 +1,2 @@
+# The build guard, canonical bundles and registry digests depend on exact bytes.
+* text=auto eol=lf

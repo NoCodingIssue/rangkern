@@ -1,0 +1,75 @@
+{
+  "evidence_version": 1,
+  "application": {
+    "id": "sqlite",
+    "namespace": "sqlite-cli",
+    "version": "3.37.0",
+    "profile": "external_cli"
+  },
+  "language": "python",
+  "evidence": [
+    {
+      "id": "database-list",
+      "kind": "structured_api",
+      "source": "observations/sqlite-database-list.txt",
+      "version": "3.37.0",
+      "source_line": 1,
+      "content": "attached_databases=1 schema=main\n",
+      "omissions": [
+        "no_machine_output_schema"
+      ]
+    },
+    {
+      "id": "readonly-option",
+      "kind": "structured_api",
+      "source": "observations/sqlite-readonly-option.txt",
+      "version": "3.37.0",
+      "source_line": 1,
+      "content": "reported_readonly=true\ndatabase_and_sidecars_unchanged=true\n",
+      "omissions": [
+        "no_os_isolation_guarantees"
+      ]
+    },
+    {
+      "id": "open-default",
+      "kind": "structured_api",
+      "source": "observations/sqlite-open-default.txt",
+      "version": "3.37.0",
+      "source_line": 1,
+      "content": "initial_file_present=false\nreadonly_open_created_file=false\ndefault_open_created_file=true\n",
+      "omissions": [
+        "read_only_requires_a_fixed_option"
+      ]
+    },
+    {
+      "id": "observed-version",
+      "kind": "application_version",
+      "source": "sqlite/version.txt",
+      "version": "3.37.0",
+      "source_line": 1,
+      "content": "3.37.0 2021-12-09 01:34:53 9ff244ce0739f8ee52a3e9671adb4ee54c83c640b02e3f9d185fd2f9a179aapl\n",
+      "omissions": []
+    }
+  ],
+  "candidates": [
+    {
+      "capability": "sqlite-cli.database.count",
+      "behavior": "read_only",
+      "permissions": [
+        "filesystem_read"
+      ],
+      "isolation": [
+        "filesystem"
+      ],
+      "evidence": [
+        "database-list",
+        "readonly-option",
+        "open-default"
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    "verify_user_init_isolation",
+    "verify_sidecar_file_policy"
+  ]
+}

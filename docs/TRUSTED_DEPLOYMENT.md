@@ -1,0 +1,30 @@
+# Trusted application deployment
+
+This contract applies to native, app-owned and executable integrations. Evidence for one step cannot establish the next. Decide the deployment profile before granting runtime operation authority.
+
+| Profile | Required deployment evidence | Current boundary |
+| --- | --- | --- |
+| Reviewed native operations | Reviewed source and generated artifacts, a build-time integrity check, static registration, and verified launcher scope | Available for the registered native Git operation |
+| Application-owned APIs | Authentic application artifact and publisher, independently verified running instance and loaded connector, an application-owned approval surface, revocable grants, scoped operation and response validation | Controlled Blender and document fixtures only |
+| Authenticated local IPC | The app-owned requirements plus protected endpoint handoff, binding to the selected peer, mutual authentication, replay protection, monotonic deadlines and bounded data | Socket and audit-token evidence is available on Monterey. The Blender running-code chain remains incomplete |
+| First-party executable adapters | Pinned executable and dependencies, a verified launch and OS policy, effective resource controls and proven lifecycle and descendant handling | Phase 5B-B blocked |
+| Third-party adapters | Independent provenance, stronger isolation and lifecycle verification, approved installation and authorization for each capability | Phase 3B blocked |
+| Other future profiles | Explicitly reviewed equivalent controls before registration | No verification claim for other real applications |
+
+## Verification for app-owned endpoints
+
+1. Select the product, supported version, build and platform. Verify the official artifact digest and a separately approved signing requirement before executing it. A recognizable signature identifier is discovery evidence only.
+2. Verify the actual running peer on the selected local channel. The Monterey test retrieved the audit token after peer I/O and passed a Security.framework requirement check for a controlled signed process. A token obtained before the descriptor handoff identified the creator in that test. A single snapshot does not prove all later bytes came from the same process or validate interpreted code.
+3. Pin the reviewed connector entry point and dependency closure, protect the bootstrap and loading path, and account for interpreter, native extension and standard-library trust. Do not infer loaded code integrity from a Mach-O signature. File identity or source hashes help detect substitution and still require a trusted root and handoff.
+4. Present a specific application-side request. Capture explicit consent, independently test the resulting scope and revocation, and start a bounded fresh grant. A human approval only applies to the displayed capability and resource. Mutation requires a separate approval after read-only activation passes.
+5. Recheck session state and scope at dispatch. Disable on peer failure, expiry, revocation or resource replacement. Document outcomes for an operation already in flight.
+
+The pending consent fixture uses a private copy and fixed file inventory. The launcher verifies the source bytes before copying and supplies the digest of the reviewed inventory. The fixture loads known project dependencies from the exact bytes it checks, bypassing ambient search and bytecode cache for those modules. It refuses a preloaded module, a symlink, a hardlinked module, or a digest mismatch. The initial Blender script and interpreter must still be trusted before any of these checks run. An attacker who can modify the launch environment, the initial script or the running process remains outside the fixture's demonstrated protection. No OS sandbox was added. [Consent and grants](SESSION_AUTHORIZATION.md) · [Independent probes](../tests/verify_trusted_deployment.py)
+
+## Clean reference, if separately approved
+
+The official Blender 3.6.23 Intel DMG is `blender-3.6.23-macos-x64.dmg`. An HTTPS HEAD request returned 200 and `Content-Length: 277268774`. The corresponding published SHA-256 is `910bd19e4d0f87be301df380a4fb03a08b9dcdb2b164dd0cabfb889a8dac03c2`. Blender's historical requirements list macOS 10.15 for 3.6 LTS and Intel Broadwell graphics support. The current installed x86_64 bundle occupies 782,904 KiB. Reserve 2 GiB for the DMG, the copied bundle and temporary overhead. The exact clean bundle footprint is unmeasured. [Official 3.6 LTS release](https://www.blender.org/download/lts/3-6/) · [Intel DMG](https://download.blender.org/release/Blender3.6/blender-3.6.23-macos-x64.dmg) · [Published checksums](https://download.blender.org/release/Blender3.6/blender-3.6.23.sha256) · [System requirements](https://www.blender.org/download/requirements/)
+
+After separate approval, download only the named DMG and verify its digest before mounting. Mount it read-only and inspect the included bundle, then copy it to an isolated directory such as `~/Applications/Rangkern-Reference/Blender-3.6.23-x64.app`. Keep its quarantine and all platform security intact. Before launching, independently verify the bundle's strict and nested seals, required publisher identity, and Gatekeeper assessment. Repeat verification after the controlled launch and link the resulting running process to the approved endpoint. Stop on a verification failure. The existing Blender installation remains the user's installation. This phase fetched only metadata and did not download or install the DMG.
+
+A clean copy could resolve the artifact blocker. Running-code trust for a Python connector still needs a verified loading chain or an application-owned attestation mechanism that covers the actual code and dependencies. An architecture that requires narrowing the same-user threat model needs a separate explicit decision and review. [Apple code signing](https://developer.apple.com/documentation/security/code-signing-services/) · [Dynamic guest lookup](https://developer.apple.com/documentation/security/seccodecopyguestwithattributes(_:_:_:_:))

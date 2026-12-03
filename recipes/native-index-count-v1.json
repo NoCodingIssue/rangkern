@@ -1,0 +1,29 @@
+{
+  "recipe_version": 1,
+  "id": "native-index-record-count",
+  "revision": 1,
+  "profile": "native_in_process",
+  "application_id": "git",
+  "application_version": "2.37.1",
+  "capability": "gitnative.index.count",
+  "capability_version": 1,
+  "status": "implementation_available",
+  "behavior": "read_only",
+  "binding": "native-index-v2-records",
+  "scope": "directory",
+  "arguments": "empty_record",
+  "permissions": ["filesystem_read"],
+  "isolation": [],
+  "decoder": {"kind": "native_count"},
+  "result": {"field": "entry_count", "min": 0, "max": 100000},
+  "limits": {"timeout_ms": 1000, "stdin_bytes": 16, "stdout_bytes": 128, "stderr_bytes": 0},
+  "evidence": ["cached-option", "native-index-policy"],
+  "errors": ["invalid_arguments", "missing_index", "index_limit_exceeded"],
+  "checks": ["compare_index_records", "verify_generated_source", "verify_workspace_scope", "verify_no_external_io"],
+  "native": {
+    "public_capability": "git.index.count",
+    "cli_command": "index-count",
+    "mcp_tool": "rangkern_git_index_count",
+    "description": "Count Git index records in the launcher-selected workspace."
+  }
+}

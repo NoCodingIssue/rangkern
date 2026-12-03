@@ -1,0 +1,13 @@
+Rangkern
+Licensed under the Apache License, Version 2.0 for original project work.
+See LICENSE.
+
+Git and SQLite are credited for the external reference tools used in disposable
+tests. This source distribution records independently produced observations of
+Apple Git 2.37.1 (Apple Git-137.1) and SQLite 3.37.0. It includes neither tool nor
+any verbatim excerpts from their manuals. Upstream specification references and
+historical benchmark attribution are retained in the documentation.
+
+Rust and crates.io dependencies are used during builds. They retain their
+upstream licenses and notices. See docs/RELEASE_PROVENANCE.md for the locked
+inventory, fixture provenance and distribution scope.

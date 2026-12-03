@@ -1,0 +1,39 @@
+{
+  "evidence_version": 1,
+  "application": {
+    "id": "stocktool-fixture",
+    "namespace": "stocktool",
+    "version": "1.0.0",
+    "profile": "external_cli"
+  },
+  "language": "rust",
+  "evidence": [
+    {
+      "id": "help",
+      "kind": "cli_help",
+      "source": "stocktool/help.txt",
+      "version": "1.0.0",
+      "source_line": 1,
+      "content": "stocktool 1.0.0\n\nCommands:\n  count-items  Count inventory items\n\nOptions:\n  --help\n",
+      "omissions": []
+    }
+  ],
+  "candidates": [
+    {
+      "capability": "stocktool.count-items",
+      "behavior": "read_only",
+      "permissions": [
+        "filesystem_read"
+      ],
+      "isolation": [
+        "filesystem"
+      ],
+      "evidence": [
+        "help"
+      ]
+    }
+  ],
+  "unresolved_questions": [
+    "verify_selected_report_scope"
+  ]
+}

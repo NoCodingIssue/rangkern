@@ -1,0 +1,107 @@
+{
+  "sdk_version": 1,
+  "adapter_id": "document",
+  "adapter_version": "1.0.0",
+  "application_id": "document-fixture",
+  "application_versions": {
+    "min": "1.0.0",
+    "max": "1.0.0"
+  },
+  "profile": "authenticated_local_ipc",
+  "protocol": {
+    "kind": "application_session",
+    "versions": [
+      "1"
+    ]
+  },
+  "platforms": [
+    {
+      "os": "macos",
+      "arch": "x86_64"
+    }
+  ],
+  "resources": {
+    "timeout_ms": 1000,
+    "stdin_bytes": 512,
+    "stdout_bytes": 2048,
+    "stderr_bytes": 0
+  },
+  "session": {
+    "mode": "authenticated",
+    "ttl_ms": 30000,
+    "max_requests": 1000
+  },
+  "capabilities": [
+    {
+      "id": "document.info",
+      "version": 1,
+      "description": "Count characters and lines in fixed synthetic data.",
+      "behavior": "read_only",
+      "input": [],
+      "output": [
+        {
+          "name": "characters",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 0,
+            "max": 10000
+          }
+        },
+        {
+          "name": "lines",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 0,
+            "max": 10000
+          }
+        }
+      ],
+      "permissions": [],
+      "isolation": [],
+      "errors": []
+    },
+    {
+      "id": "document.statistics",
+      "version": 1,
+      "description": "Count words and include blank lines when requested.",
+      "behavior": "read_only",
+      "input": [
+        {
+          "name": "include_blank_lines",
+          "required": true,
+          "shape": {
+            "type": "boolean"
+          }
+        }
+      ],
+      "output": [
+        {
+          "name": "words",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 0,
+            "max": 10000
+          }
+        },
+        {
+          "name": "lines",
+          "required": true,
+          "shape": {
+            "type": "integer",
+            "min": 0,
+            "max": 10000
+          }
+        }
+      ],
+      "permissions": [],
+      "isolation": [],
+      "errors": []
+    }
+  ],
+  "documentation": [
+    "docs/SDK_DEVELOPMENT.md"
+  ]
+}

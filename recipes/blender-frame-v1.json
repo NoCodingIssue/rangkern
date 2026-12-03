@@ -1,0 +1,83 @@
+{
+  "recipe_version": 1,
+  "id": "blender-timeline-fixture",
+  "revision": 1,
+  "profile": "authenticated_local_ipc",
+  "application_id": "blender",
+  "application_version": "3.6.23",
+  "capability": "blender.timeline.frame.set",
+  "capability_version": 1,
+  "status": "implementation_available",
+  "behavior": "mutating",
+  "binding": "blender-frame-set-fixture",
+  "scope": "session",
+  "arguments": "typed_record",
+  "permissions": [],
+  "isolation": [],
+  "decoder": {
+    "kind": "application_record"
+  },
+  "limits": {
+    "timeout_ms": 8000,
+    "stdin_bytes": 256,
+    "stdout_bytes": 256,
+    "stderr_bytes": 0
+  },
+  "evidence": [
+    "frame-api",
+    "fixture-scope"
+  ],
+  "errors": [
+    "invalid_arguments",
+    "scope_violation",
+    "application_unavailable"
+  ],
+  "checks": [
+    "compare_frame_independently",
+    "reject_unapproved_mutation",
+    "revoke_after_scene_replacement",
+    "verify_scene_safety"
+  ],
+  "application": {
+    "ttl_ms": 40000,
+    "max_requests": 32,
+    "input": [
+      {
+        "name": "frame",
+        "required": true,
+        "shape": {
+          "type": "integer",
+          "min": -1048574,
+          "max": 1048574
+        }
+      }
+    ],
+    "output": [
+      {
+        "name": "previous_frame",
+        "required": true,
+        "shape": {
+          "type": "integer",
+          "min": -1048574,
+          "max": 1048574
+        }
+      },
+      {
+        "name": "current_frame",
+        "required": true,
+        "shape": {
+          "type": "integer",
+          "min": -1048574,
+          "max": 1048574
+        }
+      },
+      {
+        "name": "changed",
+        "required": true,
+        "shape": {
+          "type": "boolean"
+        }
+      }
+    ]
+  }
+}

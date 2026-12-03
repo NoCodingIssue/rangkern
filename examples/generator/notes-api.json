@@ -1,0 +1,98 @@
+{
+  "ir_version": 2,
+  "descriptor": {
+    "sdk_version": 1,
+    "adapter_id": "notes",
+    "adapter_version": "1.0.0",
+    "application_id": "notes-fixture",
+    "application_versions": {
+      "min": "1.0.0",
+      "max": "1.0.0"
+    },
+    "profile": "application_api",
+    "protocol": {
+      "kind": "application_api",
+      "versions": [
+        "1"
+      ]
+    },
+    "platforms": [
+      {
+        "os": "macos",
+        "arch": "x86_64"
+      }
+    ],
+    "resources": {
+      "timeout_ms": 1000,
+      "stdin_bytes": 512,
+      "stdout_bytes": 2048,
+      "stderr_bytes": 0
+    },
+    "session": {
+      "mode": "none"
+    },
+    "capabilities": [
+      {
+        "id": "notes.page.summary",
+        "version": 1,
+        "description": "Summarize the selected synthetic record.",
+        "behavior": "read_only",
+        "input": [
+          {
+            "name": "label",
+            "required": true,
+            "shape": {
+              "type": "string",
+              "max_bytes": 16
+            }
+          }
+        ],
+        "output": [
+          {
+            "name": "archived",
+            "required": true,
+            "shape": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "paragraphs",
+            "required": true,
+            "shape": {
+              "type": "integer",
+              "min": 0,
+              "max": 80
+            }
+          }
+        ],
+        "permissions": [],
+        "isolation": [],
+        "errors": [
+          {
+            "code": "unavailable",
+            "description": "The synthetic data source is unavailable."
+          }
+        ]
+      }
+    ],
+    "documentation": [
+      "docs/SDK_DEVELOPMENT.md"
+    ]
+  },
+  "language": "python",
+  "evidence": [
+    {
+      "id": "api-guide",
+      "kind": "api_documentation",
+      "excerpt": "Version 1.0.0 exposes page summary for a selected draft."
+    }
+  ],
+  "operations": [
+    {
+      "capability": "notes.page.summary",
+      "evidence": [
+        "api-guide"
+      ]
+    }
+  ]
+}

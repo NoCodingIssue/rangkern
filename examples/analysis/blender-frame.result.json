@@ -1,0 +1,141 @@
+{
+  "analysis_version": 1,
+  "packet_id": "5524482ffe3f5bde8ea4b735290e36c02f8f7ce9dc0ad84d05e0ce412927c6f0",
+  "descriptor": {
+    "sdk_version": 1,
+    "adapter_id": "blender",
+    "adapter_version": "1.0.0",
+    "application_id": "blender",
+    "application_versions": {
+      "min": "3.6.23",
+      "max": "3.6.23"
+    },
+    "profile": "authenticated_local_ipc",
+    "protocol": {
+      "kind": "application_session",
+      "versions": [
+        "1"
+      ]
+    },
+    "platforms": [
+      {
+        "os": "macos",
+        "arch": "x86_64"
+      }
+    ],
+    "resources": {
+      "timeout_ms": 8000,
+      "stdin_bytes": 256,
+      "stdout_bytes": 256,
+      "stderr_bytes": 0
+    },
+    "session": {
+      "mode": "authenticated",
+      "ttl_ms": 40000,
+      "max_requests": 32
+    },
+    "capabilities": [
+      {
+        "id": "blender.timeline.frame.set",
+        "version": 1,
+        "description": "Set the playhead of a separately approved empty disposable scene.",
+        "behavior": "mutating",
+        "input": [
+          {
+            "name": "frame",
+            "required": true,
+            "shape": {
+              "type": "integer",
+              "min": -1048574,
+              "max": 1048574
+            }
+          }
+        ],
+        "output": [
+          {
+            "name": "previous_frame",
+            "required": true,
+            "shape": {
+              "type": "integer",
+              "min": -1048574,
+              "max": 1048574
+            }
+          },
+          {
+            "name": "current_frame",
+            "required": true,
+            "shape": {
+              "type": "integer",
+              "min": -1048574,
+              "max": 1048574
+            }
+          },
+          {
+            "name": "changed",
+            "required": true,
+            "shape": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "permissions": [],
+        "isolation": [],
+        "errors": [
+          {
+            "code": "invalid_arguments",
+            "description": "invalid arguments."
+          },
+          {
+            "code": "scope_violation",
+            "description": "scope violation."
+          },
+          {
+            "code": "application_unavailable",
+            "description": "application unavailable."
+          }
+        ]
+      }
+    ],
+    "documentation": [
+      "docs/BLENDER_CONNECTOR.md"
+    ]
+  },
+  "operations": [
+    {
+      "capability": "blender.timeline.frame.set",
+      "status": "proposed",
+      "claim": "evidence_backed_proposal",
+      "behavior": "mutating",
+      "citations": [
+        {
+          "evidence_id": "frame-api",
+          "first_line": 1,
+          "last_line": 1
+        },
+        {
+          "evidence_id": "fixture-scope",
+          "first_line": 1,
+          "last_line": 1
+        }
+      ],
+      "implementation_requirements": [
+        "require_scene_scope",
+        "check_frame_interval"
+      ],
+      "unsupported_features": [
+        "production_registration",
+        "animation_editing"
+      ],
+      "uncertainties": [
+        "trusted_peer_and_human_consent"
+      ],
+      "conformance_tests": [
+        "compare_frame_independently",
+        "reject_unapproved_mutation",
+        "revoke_after_scene_replacement",
+        "verify_scene_safety"
+      ],
+      "review_status": "required"
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "analysis_version": 1,
+  "packet_id": "c478d390faae543a889e08abf42f99bcf8f42edebd26e3a9b0c8618e9dad3c9d",
+  "descriptor": {
+    "sdk_version": 1,
+    "adapter_id": "gitnative",
+    "adapter_version": "1.0.0",
+    "application_id": "git",
+    "application_versions": {
+      "min": "2.37.1",
+      "max": "2.37.1"
+    },
+    "profile": "native_in_process",
+    "protocol": {
+      "kind": "host",
+      "versions": [
+        "1"
+      ]
+    },
+    "platforms": [
+      {
+        "os": "macos",
+        "arch": "x86_64"
+      }
+    ],
+    "resources": {
+      "timeout_ms": 1000,
+      "stdin_bytes": 16,
+      "stdout_bytes": 128,
+      "stderr_bytes": 0
+    },
+    "session": {
+      "mode": "none"
+    },
+    "capabilities": [
+      {
+        "id": "gitnative.index.count",
+        "version": 1,
+        "description": "Count supported Git index records including merge stages.",
+        "behavior": "read_only",
+        "input": [],
+        "output": [
+          {
+            "name": "entry_count",
+            "required": true,
+            "shape": {
+              "type": "integer",
+              "min": 0,
+              "max": 100000
+            }
+          }
+        ],
+        "permissions": [
+          "filesystem_read"
+        ],
+        "isolation": [],
+        "errors": [
+          {
+            "code": "missing_index",
+            "description": "The selected repository has no index."
+          },
+          {
+            "code": "index_limit_exceeded",
+            "description": "The native index exceeds its parser limits."
+          }
+        ]
+      }
+    ],
+    "documentation": [
+      "REVIEW.md"
+    ]
+  },
+  "operations": [
+    {
+      "capability": "gitnative.index.count",
+      "status": "proposed",
+      "claim": "evidence_backed_proposal",
+      "behavior": "read_only",
+      "citations": [
+        {
+          "evidence_id": "cached-option",
+          "first_line": 1,
+          "last_line": 4
+        },
+        {
+          "evidence_id": "native-index-policy",
+          "first_line": 1,
+          "last_line": 1
+        }
+      ],
+      "implementation_requirements": [
+        "hold_workspace_descriptor",
+        "reuse_bounded_v2_parser",
+        "retain_structured_errors"
+      ],
+      "unsupported_features": [
+        "external_cli_execution",
+        "worktree_status",
+        "unsupported_index_formats"
+      ],
+      "uncertainties": [
+        "independent_index_record_equivalence",
+        "static_source_and_registration_review"
+      ],
+      "conformance_tests": [
+        "compare_index_records",
+        "verify_generated_source",
+        "verify_workspace_scope",
+        "verify_no_external_io"
+      ],
+      "review_status": "required"
+    }
+  ]
+}

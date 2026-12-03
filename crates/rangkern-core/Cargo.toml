@@ -1,0 +1,26 @@
+[package]
+name = "rangkern-core"
+description = "Rust core for the Rangkern agent-native integration framework"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10.9"
+
+[build-dependencies]
+sha2 = "0.10.9"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+sha1 = { version = "0.10.7", default-features = false }
+
+[[example]]
+name = "rangkern-reference-adapter"
+path = "../../examples/adapters/echo/reference.rs"
+
+[target.'cfg(unix)'.dev-dependencies]
+hmac = "0.12.1"

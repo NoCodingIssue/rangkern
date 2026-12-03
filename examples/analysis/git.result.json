@@ -1,0 +1,113 @@
+{
+  "analysis_version": 1,
+  "packet_id": "7a095fa11e9b78edd8282329a4cea6446a46cb9b160b21e0a00fedbc34a99f6c",
+  "descriptor": {
+    "sdk_version": 1,
+    "adapter_id": "git-cli",
+    "adapter_version": "1.0.0",
+    "application_id": "git",
+    "application_versions": {
+      "min": "2.37.1",
+      "max": "2.37.1"
+    },
+    "profile": "external_cli",
+    "protocol": {
+      "kind": "adapter_transport",
+      "versions": [
+        "1"
+      ]
+    },
+    "platforms": [
+      {
+        "os": "macos",
+        "arch": "x86_64"
+      }
+    ],
+    "resources": {
+      "timeout_ms": 1000,
+      "stdin_bytes": 16,
+      "stdout_bytes": 512,
+      "stderr_bytes": 512
+    },
+    "session": {
+      "mode": "none"
+    },
+    "capabilities": [
+      {
+        "id": "git-cli.index.count",
+        "version": 1,
+        "description": "Count cached index records in the selected repository.",
+        "behavior": "read_only",
+        "input": [],
+        "output": [
+          {
+            "name": "entry_count",
+            "required": true,
+            "shape": {
+              "type": "integer",
+              "min": 0,
+              "max": 4096
+            }
+          }
+        ],
+        "permissions": [
+          "filesystem_read"
+        ],
+        "isolation": [
+          "filesystem"
+        ],
+        "errors": [
+          {
+            "code": "scope_unavailable",
+            "description": "The approved scope is unavailable."
+          }
+        ]
+      }
+    ],
+    "documentation": [
+      "REVIEW.md"
+    ]
+  },
+  "operations": [
+    {
+      "capability": "git-cli.index.count",
+      "status": "proposed",
+      "claim": "evidence_backed_proposal",
+      "behavior": "read_only",
+      "citations": [
+        {
+          "evidence_id": "cached-option",
+          "first_line": 1,
+          "last_line": 4
+        },
+        {
+          "evidence_id": "nul-output",
+          "first_line": 1,
+          "last_line": 1
+        }
+      ],
+      "implementation_requirements": [
+        "select_workspace",
+        "fixed_cached_mode",
+        "count_nul_records"
+      ],
+      "unsupported_features": [
+        "arbitrary_paths",
+        "raw_output",
+        "runtime_execution"
+      ],
+      "uncertainties": [
+        "verify_selected_repository_identity",
+        "verify_supported_index_layouts"
+      ],
+      "conformance_tests": [
+        "verify_reviewed_tool_identity",
+        "verify_scope_before_use",
+        "reject_unknown_arguments",
+        "no_paths_in_result",
+        "no_filesystem_writes"
+      ],
+      "review_status": "required"
+    }
+  ]
+}

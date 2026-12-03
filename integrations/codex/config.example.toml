@@ -1,0 +1,3 @@
+[mcp_servers.rangkern]
+command = "/absolute/path/to/rangkern/target/release/rangkern"
+args = ["mcp", "serve"]

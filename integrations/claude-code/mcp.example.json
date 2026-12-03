@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "rangkern": {
+      "type": "stdio",
+      "command": "/absolute/path/to/rangkern/target/release/rangkern",
+      "args": ["mcp", "serve"]
+    }
+  }
+}

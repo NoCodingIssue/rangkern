@@ -1,0 +1,17 @@
+# Reviewed native binding profile
+
+The generator supports one reviewed native operation shape for this phase. It lowers the exact recipe into a typed empty-request validator and bounded integer-result normalizer. A caller supplies a typed in-process callback. The generated source consumes a count or the caller's structured failure. It has no filesystem, process, dynamic-loading, network or arbitrary source interface. The generator selects templates by profile and decoder.
+
+The native recipe extends recipe v1 with the optional `native` record for candidate public identity, CLI command and MCP name, and the `native_count` decoder. It requires the native in-process SDK profile, host schema revision 1, one bound capability, an empty input, a required integer output, and exact versions, requirements and evidence links. Catalog equality is required. Recipes carry metadata only. [Reviewed native recipe](../recipes/native-index-count-v1.json)
+
+The authored SDK capability is `gitnative.index.count`. This avoids weakening the SDK's reserved `git` namespace. Its emitted CLI and MCP definitions remain offline drafts. The candidate record and generated constants identify `git.index.count`, `git index-count` and `rangkern_git_index_count` for explicit source registration. Host v1 remains limited to its existing system capabilities.
+
+## Static registration and scope
+
+The bundle's `connector/mod.rs` is reviewed and kept as one checked-in source artifact. Cargo's build script reads a fixed source path and checks the exact one-entry SHA-256 inventory, then writes the verified bytes to Cargo's normal `OUT_DIR`. The reviewed Rust workspace includes that module directly. The production CLI and scoped MCP use its constants, typed request validation and result normalization. A changed source or inventory fails the build check. The build neither reads a caller bundle nor downloads scripts. Updating source and pin together still requires independent review. [Registered source](../crates/rangkern-core/src/registered/git_index_count.rs) · [Static inventory](../crates/rangkern-core/registered-native.sha256)
+
+The reviewed callback reads the index through the launcher-held repository directory descriptor and shares the summary and conflicts parser. MCP keeps the descriptor through the session. One-shot CLI accepts an explicit workspace, including `.`. Git paths supplied by tools or host JSON cannot grant scope. Arguments must be an explicit empty JSON object in MCP. Closing the process drops the scope.
+
+A success is `{"entry_count":6}` with the actual valid record count. The count includes merge-stage records and covers neither unique paths nor working-tree status. Failure returns `{"error":"missing_index"}` or another existing stable index error. A valid empty index yields zero. Full v2 checks, including SHA-1, file identity, layout and limits, precede success. Compile-time checking ties the generated result ceiling to the parser's 100,000-record limit. The reader's 8 MiB cap and version restrictions stay in effect.
+
+The native recipe's transport resource record describes the offline contract. The production operation uses native parser bounds and the existing MCP wire and rate limits. Its timeout field supplies no hard filesystem I/O deadline. Git directories and index contents are revalidated on each request. There is no atomic snapshot or OS sandbox. [Git reader limits](PHASE_5C.md) · [MCP profile](MCP_SPEC.md)
