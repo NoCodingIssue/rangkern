@@ -1,92 +1,137 @@
-# Rangkern
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/logo-dark.svg">
+    <img src="assets/branding/logo-light.svg" alt="Rangkern Open Monolith" width="96" height="96">
+  </picture>
+</p>
+<h1 align="center">Rangkern</h1>
+<p align="center"><strong>Local software inspection for developers and AI agents.</strong></p>
+<p align="center">A lightweight Rust CLI and MCP server for scoped Git and MP4 inspection, with offline tools for reviewing and verifying integrations.</p>
+<p align="center">
+  <a href="https://github.com/NoCodingIssue/rangkern/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/Developer%20Preview-v0.1.0-315C88?style=flat-square" alt="Developer Preview v0.1.0"></a>
+  <a href="https://github.com/NoCodingIssue/rangkern/actions/workflows/preview-ci.yml"><img src="https://github.com/NoCodingIssue/rangkern/actions/workflows/preview-ci.yml/badge.svg?branch=main&amp;event=workflow_dispatch" alt="Developer Preview verification"></a>
+  <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Rust-1.100.1-111827?style=flat-square&amp;logo=rust&amp;logoColor=white" alt="Tested with Rust 1.100.1"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-111827?style=flat-square" alt="Apache 2.0 license"></a>
+</p>
+<p align="center">
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#documentation">Documentation</a> ·
+  <a href="#benchmarks">Benchmarks</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#roadmap">Roadmap</a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/branding/logo-dark.svg">
-  <img src="assets/branding/logo-light.svg" alt="Rangkern Open Monolith" width="96" height="96">
-</picture>
+## What Rangkern solves
 
-**The Core of Interoperability** · **Rangkern v0.1.0 — Developer Preview**
+Automation often needs a small, typed answer, such as how many records are in a Git index or how many tracks an MP4 contains. Rangkern handles those reads locally and exposes the same operations to an MCP client through a launcher-selected Git workspace or media file. Its offline tools help contributors review integration evidence, regenerate bundles, and check that artifacts match reviewed inputs.
 
-This preview is distributed as source. Build instructions and reproducible fixtures are included. Historical unsigned and unnotarized binaries are excluded.
+## Quick Start
 
-Rangkern is a local Rust framework for inspecting software capabilities and invoking a small, registered set through CLI and MCP. It reads Git and MP4 metadata directly and provides offline tools for validating SDK descriptors, reviewing evidence, generating deterministic bundles, and checking registry artifacts. Indonesian Foundation, German Engineering. [Project identity](docs/REBRANDING.md)
-
-| Capability | Verified preview behavior |
-| --- | --- |
-| System | Literal echo and executable target OS/architecture through CLI, host JSON v1, and MCP |
-| Git | Read HEAD and branch metadata, count SHA-1 v2 index records, summarize modes and merge stages |
-| MP4 | Inspect duration and track counts in selected non-fragmented container headers |
-| Offline development | Validate SDK descriptors, prepare evidence packets, review saved responses, emit and verify scoped bundles |
-| Registry | List, search, describe, and verify local artifacts against a bundled or explicitly selected catalog |
-| Output optimization | Select the MCP full text-only result profile or use reversible offline JSON packing |
-
-## Build and try it
-
-Use a checkout of this repository, the Rust toolchain, and a platform linker. Cargo uses the checked-in lockfile. The tested toolchain is Rust 1.100.1, edition 2024. [Build from source](docs/INSTALLATION.md)
+The [v0.1.0 Developer Preview](https://github.com/NoCodingIssue/rangkern/releases/tag/v0.1.0) ships as source. Use the tested Rust toolchain, **1.100.1**, and a native linker. On Windows, use the MSVC toolchain and linker. Run the following in a POSIX shell or PowerShell. [Installation guide](docs/INSTALLATION.md)
 
 ```sh
+git clone --branch v0.1.0 --single-branch https://github.com/NoCodingIssue/rangkern.git
+cd rangkern
 cargo build --release --workspace --locked
-rk=./target/release/rangkern
-"$rk" --version
-"$rk" doctor --json
-"$rk" capabilities --json
-"$rk" run system.echo --text 'Hello Rangkern' --json
-"$rk" run system.info --json
 ```
 
-Select a disposable or approved ordinary Git workspace and a local MP4 file. Pass the absolute physical path to the MP4.
+**macOS and Linux**
 
 ```sh
-"$rk" git info --workspace "$repo" --json
-"$rk" git index-count --workspace "$repo" --json
-"$rk" media info --file "$video" --json
+./target/release/rangkern --version
+./target/release/rangkern run system.info --json
 ```
 
-Index count includes merge-stage records. The native parser reads v2 index and HEAD metadata within the selected directory. MP4 inspection reads container headers and skips media payloads. [Git limits](docs/PHASE_5C.md) · [MP4 limits](docs/MEDIA_SPEC.md)
+**Windows PowerShell**
 
-## Offline SDK, generator, and registry
-
-```sh
-"$rk" sdk validate --descriptor sdk/examples/document.json --json
-"$rk" generate prepare --input examples/preview/stocktool.evidence.json --json
-"$rk" generate review --input examples/preview/stocktool.result.json \
-  --evidence examples/preview/stocktool.evidence.json --json
-"$rk" registry list --json
-"$rk" registry search --query document --json
-"$rk" registry verify-artifact --id document --version 1.0.0 \
-  --artifact sdk/examples/document.json --input sdk/examples/document.json --json
+```powershell
+.\target\release\rangkern.exe --version
+.\target\release\rangkern.exe run system.info --json
 ```
 
-The review emits a draft plan. The quickstart extracts it, emits two identical bundles, and verifies their exact canonical bytes. It also includes a Python verifier for the documented workflows using disposable fixtures. [Quickstart](docs/QUICKSTART.md) · [Functional recipe workflow](docs/GENERATOR_DEVELOPMENT.md#evidence-to-a-functional-bundle) · [Registry specification](docs/REGISTRY_SPEC.md)
+On macOS and Linux, use `git index-count --workspace <directory> --json` with a selected Git workspace or `media info --file <absolute-file> --json` with an approved MP4. The [full quickstart](docs/QUICKSTART.md) includes disposable test fixtures and an offline SDK and registry walkthrough.
 
-## Scoped MCP
+## Capabilities
 
-Configure your MCP client to launch `rangkern mcp serve` over stdio. The launcher can select one absolute Git workspace or one absolute MP4 file. The client lists tools and invokes them with typed arguments. Scoped operations take an empty argument object and use the descriptor the launcher selected. [MCP protocol and profiles](docs/MCP_SPEC.md) · [Client configuration](integrations/generic-mcp/README.md)
-
-| Launcher selection | Tools |
+| Area | What you can do |
 | --- | --- |
-| Default | `rangkern_system_echo`, `rangkern_system_info` |
-| `--workspace` | Default tools plus the four `rangkern_git_*` readers |
-| `--media-file` | Default tools plus `rangkern_media_container_info` |
+| **System** | Run literal echo and inspect the executable’s target OS and architecture through CLI, host JSON v1, or MCP. |
+| **Git and MP4** | Read Git HEAD and branch metadata, count or summarize SHA-1 v2 index records, and inspect duration and track counts from supported non-fragmented MP4 headers. |
+| **Integration development** | Validate SDK descriptors, prepare evidence packets, review saved results, and emit and verify deterministic bundles offline. |
+| **Registry and output** | Discover bundled adapter metadata, check local artifact digests on Unix, and choose the MCP `text-v1` result profile or reversible offline JSON packing. |
 
-## Architecture and security
+## AI agent integration
 
-`rangkern-cli` owns argument handling, JSON stdout and MCP framing. `rangkern-core` owns typed dispatch, native readers, and offline validation. Production dispatch uses a static catalog and applies launcher-selected scope to native readers. SDK and registry claims, evidence review and canonical bundles carry no execution authority. The source includes experimental application connector fixtures for development. Production session and external executable activation remain disabled. [Architecture](docs/ARCHITECTURE.md) · [Security scope](SECURITY.md) · [Preview scope](docs/RELEASE_SCOPE.md)
+Use `rangkern mcp serve` with an absolute path to the executable. This Codex configuration enables the native Git tools on macOS and Linux. The launcher selects the workspace when it starts the server.
 
-| Platform | Preview verification |
-| --- | --- |
-| macOS x86_64, Monterey 12.7.6 | Local compilation, workspace tests, independent runtime checks |
-| macOS aarch64 | NOT TESTED |
-| Linux x86_64 | NOT TESTED |
-| Linux aarch64 | NOT TESTED |
-| Windows x86_64 | NOT TESTED. Unix descriptor-backed capabilities fail closed by design. |
+```toml
+[mcp_servers.rangkern]
+command = "/absolute/path/to/rangkern"
+args = ["mcp", "serve", "--workspace", "/absolute/path/to/repo"]
+```
 
-Git requires a standard local SHA-1 repository and, for the index operations, its supported v2 index profile. MP4 inspection covers selected non-fragmented headers. The CI matrix is prepared and remains **NOT RUN**. [Compatibility details](docs/COMPATIBILITY.md)
+After tool discovery, pass these parameters to `tools/call` for an index-record count:
 
-## Measured workloads
+```json
+{
+  "name": "rangkern_git_index_count",
+  "arguments": {}
+}
+```
 
-Phase 7D–7F on Intel macOS Monterey 12.7.6 measured a median of 7.959 ms versus 30.033 ms for the specified Git count workload, and 5.218 ms versus 118.712 ms for selected MP4 fields versus ffprobe. The largest measured MCP wire-byte reduction was 37.9% for the tested workloads with the full text-only response profile. These are historical measurements for the documented fixtures, tool versions, and response shapes. Exact token measurements remain blocked, live usage savings unverified, and a matched CLI-Anything performance comparison untested. [Results and reproduction](docs/COMPARATIVE_BENCHMARKS.md) · [MCP wire-byte results](docs/TOKEN_EFFICIENCY.md)
+Start with `["mcp", "serve"]` for the two portable system tools. A separate `--media-file` registration enables MP4 metadata on Unix. For one-shot automation, `rangkern request --json` accepts a host JSON v1 request on stdin for a system operation. Codex stdio discovery and scoped calls were verified in an isolated client run. The Claude Code and Hermes examples await runtime verification. [Agent guide](docs/AGENT_INTEGRATION.md) · [Codex](integrations/codex/README.md) · [Claude Code](integrations/claude-code/README.md) · [Hermes](integrations/hermes/README.md) · [Generic MCP](integrations/generic-mcp/README.md)
 
-## Contributing and license
+## Benchmarks
 
-Use disposable fixtures for development and keep machine-readable stdout stable. See the local QA commands, release checklist, and changelog. Rangkern ships under Apache-2.0. The provenance notes record dependency and fixture licensing. [Contributing](CONTRIBUTING.md) · [Release checklist](docs/RELEASE_CHECKLIST.md) · [Changelog](CHANGELOG.md) · [License](LICENSE)
+These historical measurements use matched workloads on Intel macOS Monterey 12.7.6. The one-shot medians cover 25 interleaved samples per workload after five warmups.
+
+![Median wall time on the measured workloads. Git index count was 7.959 ms with Rangkern and 30.033 ms with Git. Selected MP4 fields took 5.218 ms with Rangkern and 118.712 ms with ffprobe.](assets/readme/benchmark-latency.svg)
+
+The 10,000-record Git fixture took **7.959 ms** with Rangkern and **30.033 ms** with Git listing plus count. The selected MP4 fields took **5.218 ms** with Rangkern and **118.712 ms** with ffprobe. These results apply to the documented fixtures and tool versions. [Method and comparisons](docs/COMPARATIVE_BENCHMARKS.md) · [Raw samples](benchmarks/results/phase7-output-workflows.json)
+
+![Classic MCP MP4 metadata workflow used 2,828,229 wire bytes with the standard profile and 1,757,229 with text-v1, a 37.9% reduction.](assets/readme/benchmark-mcp-wire.svg)
+
+**37.9%** was the largest measured wire-byte reduction across the tested MCP workloads. It came from the classic MP4 metadata workflow through discovery and 3,000 calls. The benchmark measured protocol bytes with zero model turns. Token and live provider usage savings remain unverified. [MCP measurement details](docs/TOKEN_EFFICIENCY.md)
+
+## Architecture
+
+![CLI, host JSON v1, and MCP enter rangkern-cli. Rangkern-core provides registered native operations and a CLI-only offline workbench for SDK, generation, and registry checks.](assets/readme/architecture.svg)
+
+`rangkern-cli` handles arguments, machine-readable output, and protocol framing. `rangkern-core` handles typed dispatch, scoped native readers, and offline developer workflows. Host JSON v1 exposes the two system operations. MCP adds Git or MP4 tools according to the scope selected at launch. [Architecture reference](docs/ARCHITECTURE.md) · [MCP specification](docs/MCP_SPEC.md)
+
+## Platform verification
+
+All five native GitHub Actions jobs passed for the v0.1.0 release commit `7579be7`. Each job checked formatting, compilation, strict Clippy, workspace tests, a release build, and the independent preview smoke test on its runner. [Completed CI run](https://github.com/NoCodingIssue/rangkern/actions/runs/47056479787)
+
+| Target | Runner | Result |
+| --- | --- | --- |
+| macOS x86_64 | macOS 15 Intel | Pass |
+| macOS arm64 | macOS 15 | Pass |
+| Linux x86_64 | Ubuntu 24.04 | Pass |
+| Linux arm64 | Ubuntu 24.04 Arm | Pass |
+| Windows x86_64 MSVC | Windows Server 2025 | Pass, portable paths |
+
+Separate Intel macOS Monterey QA recorded **172 passed, 0 failed, 23 ignored**. Windows smoke verification exercises the portable operations and checks that unsupported native paths fail closed. The generated-source tamper check ran on the four Unix CI targets. [Compatibility and limits](docs/COMPATIBILITY.md)
+
+## Security and preview scope
+
+- **Scope comes from the launcher.** Git and MP4 reads use the selected Unix resource. The process retains the ordinary OS permissions of the account that started it.
+- **Windows exposes the portable surface.** Native Git and MP4 readers report `scope_unavailable`, scoped MCP startup is denied, and local registry catalog and artifact verification report `unsupported_platform`. Bundled registry metadata stays available.
+- **Offline verification checks bytes.** SDK descriptors, catalog entries, and generated bundles carry no execution authority. A digest or canonical match gives no publisher identity.
+- **Application connectors are fixtures.** Blender and document sessions, external executable adapters, and production application control remain disabled. [Security policy](SECURITY.md) · [Threat model](docs/THREAT_MODEL.md) · [Preview scope](docs/RELEASE_SCOPE.md)
+
+## Documentation
+
+- **Get started** with [Installation](docs/INSTALLATION.md), the [full quickstart](docs/QUICKSTART.md), and [Compatibility](docs/COMPATIBILITY.md).
+- **Build integrations** with the [SDK guide](docs/SDK_DEVELOPMENT.md), [generator guide](docs/GENERATOR_DEVELOPMENT.md), and [registry guide](docs/REGISTRY_DEVELOPMENT.md).
+- **Verify behavior** with the [conformance guide](docs/CONFORMANCE.md), [benchmark harnesses](benchmarks/README.md), and [release provenance](docs/RELEASE_PROVENANCE.md).
+
+## Roadmap
+
+The Developer Preview focuses on registered native readers and offline developer tooling. Future adapter activation depends on independently verified executable provenance, enforceable permissions, and isolation. [Full roadmap](docs/ROADMAP.md)
+
+## Contributing and feedback
+
+[Open an issue](https://github.com/NoCodingIssue/rangkern/issues/new) with the version or commit, your platform, and a minimal reproducible example. Documentation corrections and disposable conformance fixtures are welcome. Use the [security policy](SECURITY.md) for suspected vulnerabilities. [Contributor guide](CONTRIBUTING.md)
+
+[Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [Changelog](CHANGELOG.md) · [Open Monolith brand guide](assets/branding/BRAND_GUIDELINES.md)

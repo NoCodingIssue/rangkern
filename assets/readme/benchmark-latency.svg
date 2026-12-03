@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 338" role="img" aria-labelledby="title description">
+  <title id="title">Median wall time for two matched workloads</title>
+  <desc id="description">Git index count: Rangkern 7.959 ms and Git listing plus count 30.033 ms. Selected MP4 fields: Rangkern 5.218 ms and ffprobe 118.712 ms. Each workload uses its own scale starting at zero.</desc>
+  <style>
+    text { font: 19px system-ui, sans-serif; fill: #111827; }
+    .heading { font-size: 27px; font-weight: 700; }
+    .label { font-weight: 650; }
+    .value { font: 18px ui-monospace, monospace; }
+    .muted { fill: #46586B; font-size: 17px; }
+    .panel { fill: #F4F6F8; stroke: #C3CDD7; }
+    .track { fill: #E4EBF1; }
+    .native { fill: #315C88; }
+    .reference { fill: #8A9AAC; }
+    .rule { stroke: #C3CDD7; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #F4F6F8; }
+      .muted { fill: #C3CDD7; }
+      .panel { fill: #111827; stroke: #3B4C61; }
+      .track { fill: #243247; }
+      .native { fill: #79A9DC; }
+      .reference { fill: #8A9AAC; }
+      .rule { stroke: #3B4C61; }
+    }
+  </style>
+
+  <rect class="panel" x="0.5" y="0.5" width="639" height="337" rx="12"/>
+  <text class="heading" x="30" y="45">Median wall time</text>
+  <text class="muted" x="30" y="73">Intel macOS Monterey · lower is better</text>
+
+  <text class="label" x="30" y="112">Git index record count</text>
+  <text class="muted" x="610" y="112" text-anchor="end">0–32 ms scale</text>
+  <text x="30" y="149">Rangkern</text>
+  <rect class="track" x="190" y="132" width="304" height="20" rx="3"/>
+  <rect class="native" x="190" y="132" width="75.61" height="20" rx="3"/>
+  <text class="value" x="610" y="149" text-anchor="end">7.959 ms</text>
+  <text x="30" y="182">Git + count</text>
+  <rect class="track" x="190" y="165" width="304" height="20" rx="3"/>
+  <rect class="reference" x="190" y="165" width="285.31" height="20" rx="3"/>
+  <text class="value" x="610" y="182" text-anchor="end">30.033 ms</text>
+
+  <path class="rule" d="M30 205H610"/>
+  <text class="label" x="30" y="238">Selected MP4 fields</text>
+  <text class="muted" x="610" y="238" text-anchor="end">0–120 ms scale</text>
+  <text x="30" y="275">Rangkern</text>
+  <rect class="track" x="190" y="258" width="304" height="20" rx="3"/>
+  <rect class="native" x="190" y="258" width="13.22" height="20" rx="3"/>
+  <text class="value" x="610" y="275" text-anchor="end">5.218 ms</text>
+  <text x="30" y="308">ffprobe</text>
+  <rect class="track" x="190" y="291" width="304" height="20" rx="3"/>
+  <rect class="reference" x="190" y="291" width="300.74" height="20" rx="3"/>
+  <text class="value" x="610" y="308" text-anchor="end">118.712 ms</text>
+</svg>

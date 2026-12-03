@@ -1,5 +1,7 @@
 # Phase 9 · Historical local release verification
 
+This report records the earlier local checkpoint. The subsequent tagged release has its own five-target CI record. [Release compatibility](COMPATIBILITY.md)
+
 This historical report records local Phase 9 validation against the Phase 8 and 8.5 executables. Both baselines matched their recorded identities.
 
 | Baseline | Bytes | SHA-256 |

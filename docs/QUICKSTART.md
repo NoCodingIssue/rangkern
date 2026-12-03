@@ -1,13 +1,26 @@
 # Rangkern Developer Preview quickstart
 
-Run from the source root after a [release build](INSTALLATION.md). Set `rk=./target/release/rangkern` and invoke the registered native system operations:
+Run from the source root after a [release build](INSTALLATION.md). On macOS and Linux, invoke the registered system operations:
 
 ```sh
+rk=./target/release/rangkern
 "$rk" --version
 "$rk" doctor --json
 "$rk" run system.echo --text 'Hello Rangkern' --json
 "$rk" run system.info --json
 ```
+
+On Windows PowerShell:
+
+```powershell
+$rk = ".\target\release\rangkern.exe"
+& $rk --version
+& $rk doctor --json
+& $rk run system.echo --text "Hello Rangkern" --json
+& $rk run system.info --json
+```
+
+The Git, MP4, scoped MCP, and local registry artifact examples below require Unix. On Windows, use unscoped `mcp serve` for the two system tools, `registry list --json` for bundled metadata, and the portable SDK and generator commands with PowerShell syntax. [Compatibility](COMPATIBILITY.md)
 
 ## Native Git and MP4
 
@@ -50,8 +63,14 @@ Expect `canonical_match: true` for the bundle and `digest_verified: true` for th
 
 Point a client at the absolute Rangkern executable path with `["mcp", "serve", "--workspace", "/absolute/path/to/repo"]` as arguments. Use `tools/list` after initialization, then call `rangkern_git_index_count` with `{}` arguments. For media, set `--media-file` instead using the absolute physical file path and call `rangkern_media_container_info` with `{}`. With neither option, only the two system tools are visible. Absolute paths identify launch-time scope and belong in the client configuration.
 
-Run the complete smoke demo with project-owned fixtures. It checks both MCP revisions and response profiles, runs the offline examples, proves production denials, and removes its temporary fixtures.
+Run the smoke demo with project-owned fixtures. It checks both MCP revisions and response profiles, runs the offline examples, exercises production denials, and removes its temporary fixtures.
 
 ```sh
 python3 -IB tests/verify_preview.py --binary "$rk"
+```
+
+On Windows PowerShell, the same verifier checks the portable features and fail-closed paths:
+
+```powershell
+python -IB tests/verify_preview.py --binary $rk
 ```

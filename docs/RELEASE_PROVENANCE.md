@@ -1,6 +1,6 @@
 # Source distribution provenance
 
-The v0.1.0 Developer Preview ships reviewed source, the Cargo lockfile, project fixtures, and documentation. It excludes Git object history, caches, and historical executables. Runtime verification covers Intel macOS Monterey 12.7.6 with Rust and Cargo 1.100.1 and edition 2024. [Installation](INSTALLATION.md) · [Compatibility](COMPATIBILITY.md)
+The v0.1.0 Developer Preview ships reviewed source, the Cargo lockfile, project fixtures, and documentation. It excludes Git object history, caches, and historical executables. Local runtime verification covers Intel macOS Monterey 12.7.6 with Rust and Cargo 1.100.1 and edition 2024. The tagged source also passed the five native GitHub Actions jobs. [Installation](INSTALLATION.md) · [Compatibility](COMPATIBILITY.md)
 
 ## Evidence and generated source
 

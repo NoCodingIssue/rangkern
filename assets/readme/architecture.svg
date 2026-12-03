@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img" aria-labelledby="title description">
+  <title id="title">Rangkern command and protocol architecture</title>
+  <desc id="description">CLI, host JSON v1, and MCP over stdio enter rangkern-cli. Rangkern-core implements registered native operations and CLI-only offline SDK, generator, and registry workflows. Git and MP4 use launcher-selected scope.</desc>
+  <style>
+    text { font: 19px system-ui, sans-serif; fill: #111827; }
+    .heading { font-size: 27px; font-weight: 700; }
+    .label { font-weight: 650; }
+    .mono { font: 21px ui-monospace, monospace; font-weight: 650; }
+    .muted { fill: #46586B; font-size: 17px; }
+    .panel { fill: #F4F6F8; stroke: #C3CDD7; }
+    .node { fill: #FFFFFF; stroke: #C3CDD7; }
+    .core { fill: #E8EFF6; stroke: #C3CDD7; }
+    .flow { fill: none; stroke: #315C88; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #F4F6F8; }
+      .muted { fill: #C3CDD7; }
+      .panel { fill: #111827; stroke: #3B4C61; }
+      .node { fill: #172337; stroke: #3B4C61; }
+      .core { fill: #1D2B40; stroke: #3B4C61; }
+      .flow { stroke: #79A9DC; }
+    }
+  </style>
+
+  <rect class="panel" x="0.5" y="0.5" width="639" height="389" rx="12"/>
+  <text class="heading" x="30" y="45">Command and protocol paths</text>
+
+  <g text-anchor="middle">
+    <rect class="node" x="30" y="70" width="180" height="46" rx="6"/>
+    <rect class="node" x="230" y="70" width="180" height="46" rx="6"/>
+    <rect class="node" x="430" y="70" width="180" height="46" rx="6"/>
+    <text class="label" x="120" y="100">CLI</text>
+    <text class="label" x="320" y="100">Host JSON v1</text>
+    <text class="label" x="520" y="100">MCP stdio</text>
+
+    <path class="flow" d="M120 116v18h400v-18M320 116v34m-5-5 5 5 5-5"/>
+    <rect class="node" x="30" y="152" width="580" height="62" rx="6"/>
+    <text class="mono" x="320" y="178">rangkern-cli</text>
+    <text class="muted" x="320" y="201">Arguments · JSON output · protocol framing</text>
+
+    <path class="flow" d="M320 214v18m-5-5 5 5 5-5"/>
+    <rect class="core" x="30" y="234" width="580" height="130" rx="6"/>
+    <text class="mono" x="320" y="262">rangkern-core</text>
+    <rect class="node" x="45" y="276" width="265" height="72" rx="6"/>
+    <rect class="node" x="330" y="276" width="265" height="72" rx="6"/>
+    <text class="label" x="177.5" y="302">Native dispatch</text>
+    <text class="muted" x="177.5" y="329">System · scoped Git and MP4</text>
+    <text class="label" x="462.5" y="302">Offline workbench</text>
+    <text class="muted" x="462.5" y="329">SDK · generator · registry via CLI</text>
+  </g>
+</svg>
