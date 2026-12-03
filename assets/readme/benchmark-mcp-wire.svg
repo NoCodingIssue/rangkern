@@ -5,6 +5,9 @@
     <pattern id="reclaimed" width="6" height="6" patternUnits="userSpaceOnUse">
       <path class="hatch" d="M-1 1L1 -1M0 6L6 0M5 7L7 5"/>
     </pattern>
+    <clipPath id="saved-gap">
+      <rect x="251.660" y="132" width="86.340" height="18" rx="3"/>
+    </clipPath>
   </defs>
   <style>
     svg { --accent:#315C88; }
@@ -18,6 +21,7 @@
     .standard { fill:#8A9AAC; }
     .text-profile { fill:var(--accent); }
     .hatch { fill:none; stroke:var(--accent); stroke-width:1; opacity:.42; }
+    .sweep { fill:var(--accent); opacity:0; }
     @media (prefers-color-scheme: dark) {
       svg { --accent:#79A9DC; }
       text { fill:#F4F6F8; }
@@ -29,17 +33,24 @@
       .text-profile {
         transform-box:fill-box;
         transform-origin:left center;
-        animation: compress 1.08s .35s cubic-bezier(.28, .65, .33, 1) both;
+        animation: compress 8s cubic-bezier(.28, .65, .33, 1) infinite;
       }
-      .saved { animation: uncover .48s .95s ease-out both; }
+      .saved { animation: uncover 8s ease-out infinite; }
+      .sweep { animation: scan 8s linear infinite; }
+      .sweep.trailing { animation-delay:-4s; }
     }
     @keyframes compress {
-      from { transform:scaleX(1.609482316); }
-      to { transform:scaleX(1); }
+      0%, 100% { transform:scaleX(1.609482316); }
+      18%, 83% { transform:scaleX(1); }
     }
     @keyframes uncover {
-      from { opacity:0; }
-      to { opacity:1; }
+      0%, 5%, 100% { opacity:0; }
+      18%, 83% { opacity:1; }
+    }
+    @keyframes scan {
+      0% { opacity:0; transform:translateX(0); }
+      15%, 85% { opacity:.7; }
+      100% { opacity:0; transform:translateX(72px); }
     }
   </style>
 
@@ -54,7 +65,11 @@
 
   <text x="20" y="147">text-v1</text>
   <rect class="track" x="110" y="132" width="228" height="18" rx="3"/>
-  <rect class="saved" x="251.660" y="132" width="86.340" height="18" rx="3" fill="url(#reclaimed)"/>
+  <g class="saved" clip-path="url(#saved-gap)">
+    <rect x="251.660" y="132" width="86.340" height="18" fill="url(#reclaimed)"/>
+    <rect class="sweep" x="251.660" y="139.5" width="14.340" height="3" rx="1.5"/>
+    <rect class="sweep trailing" x="251.660" y="139.5" width="14.340" height="3" rx="1.5"/>
+  </g>
   <rect class="text-profile" x="110" y="132" width="141.660" height="18" rx="3"/>
   <text class="value" x="460" y="147" text-anchor="end">1,757,229 B</text>
   <text class="note" x="110" y="182">1,071,000 fewer wire bytes</text>

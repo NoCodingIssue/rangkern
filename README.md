@@ -16,7 +16,8 @@
   <a href="#documentation">Documentation</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#architecture">Architecture</a> ·
-  <a href="#roadmap">Roadmap</a>
+  <a href="#roadmap">Roadmap</a> ·
+  <a href="docs/README_STATIC.md">Static figures</a>
 </p>
 
 On matched Intel macOS Monterey workloads, Rangkern counted 10,000 Git index records in a median of **7.959 ms** versus **30.033 ms** for Git listing plus count, and read selected MP4 fields in **5.218 ms** versus **118.712 ms** for ffprobe. The classic MCP MP4 workflow used **37.9% fewer wire bytes** with `text-v1`. [Benchmark details](#benchmarks)

@@ -28,9 +28,11 @@
       .monolith { fill:#E4EAF0; }
     }
     @media (prefers-reduced-motion: no-preference) {
-      .packet-left { animation: trace-left 1.8s .18s linear 1; }
-      .packet-right { animation: trace-right 1.8s .40s linear 1; }
-      .field { animation: energize 2.65s ease-in-out 1; }
+      .packet-left { animation: trace-left 6s linear infinite; }
+      .packet-right { animation: trace-right 6s -1.5s linear infinite; }
+      .packet-left.trailing { animation-delay:-3s; }
+      .packet-right.trailing { animation-delay:-4.5s; }
+      .field { animation: energize 6s ease-in-out infinite; }
     }
     @keyframes trace-left {
       0% { opacity:0; transform:translate(0,0); }
@@ -50,7 +52,7 @@
     }
     @keyframes energize {
       0%, 100% { opacity:.55; }
-      58% { opacity:1; }
+      50% { opacity:.86; }
     }
   </style>
   <g clip-path="url(#panel-clip)">
@@ -62,7 +64,9 @@
     <circle class="node" cx="32" cy="66" r="3"/>
     <circle class="node" cx="528" cy="38" r="3"/>
     <circle class="packet packet-left" cx="32" cy="66" r="3.1"/>
+    <circle class="packet packet-left trailing" cx="32" cy="66" r="2.1"/>
     <circle class="packet packet-right" cx="528" cy="38" r="3.1"/>
+    <circle class="packet packet-right trailing" cx="528" cy="38" r="2.1"/>
     <path class="mount" d="M240 6h80l11 11v70l-11 11h-80l-11-11V17Z"/>
     <g transform="translate(232 4) scale(.75)">
       <path class="frame" d="M16 16 H112 L92 36 H36 V92 L16 112 Z"/>

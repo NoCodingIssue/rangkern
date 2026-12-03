@@ -32,30 +32,33 @@
       .core { fill:#1D2B40; }
     }
     @media (prefers-reduced-motion: no-preference) {
-      .native-in { animation: transit .71s .18s linear 1; }
-      .native-out { animation: transit .50s .97s linear 1; }
-      .offline-in { animation: transit .71s 1.69s linear 1; }
-      .offline-out { animation: transit .50s 2.49s linear 1; }
-      .mcp-port { animation: signal .56s .05s ease-in-out 1; }
-      .cli-port { animation: signal .56s 1.54s ease-in-out 1; }
-      .framing { animation: signal .55s .69s ease-in-out 1, signal .55s 2.21s ease-in-out 1; }
-      .native-node { animation: signal .73s 1.32s ease-in-out 1; }
-      .offline-node { animation: signal .73s 2.84s ease-in-out 1; }
-      .field { animation: illuminate .84s 1.16s ease-in-out 1, illuminate .84s 2.68s ease-in-out 1; }
+      .native-in { animation: transit 5s linear infinite; }
+      .native-out { animation: transit 5s -3.95s linear infinite; }
+      .offline-in { animation: transit 5s -2.5s linear infinite; }
+      .offline-out { animation: transit 5s -1.45s linear infinite; }
+      .mcp-port { animation: signal 5s ease-in-out infinite; }
+      .cli-port { animation: signal 5s -2.5s ease-in-out infinite; }
+      .framing { animation: framing 5s ease-in-out infinite; }
+      .native-node { animation: signal 5s -3.2s ease-in-out infinite; }
+      .offline-node { animation: signal 5s -.7s ease-in-out infinite; }
+      .field { animation: illuminate 5s ease-in-out infinite; }
     }
     @keyframes transit {
       0% { opacity:0; stroke-dashoffset:.13; }
-      14% { opacity:1; }
-      86% { opacity:1; }
-      100% { opacity:0; stroke-dashoffset:-1; }
+      2.5%, 18% { opacity:1; }
+      21%, 100% { opacity:0; stroke-dashoffset:-1; }
     }
     @keyframes signal {
-      0%, 100% { stroke:var(--border); stroke-width:1; }
-      50% { stroke:var(--accent); stroke-width:1.9; }
+      0%, 19%, 100% { stroke:var(--border); stroke-width:1; }
+      7% { stroke:var(--accent); stroke-width:1.9; }
+    }
+    @keyframes framing {
+      0%, 13%, 29%, 63%, 79%, 100% { stroke:var(--border); stroke-width:1; }
+      21%, 71% { stroke:var(--accent); stroke-width:1.9; }
     }
     @keyframes illuminate {
-      0%, 100% { opacity:.20; }
-      55% { opacity:.85; }
+      0%, 50%, 100% { opacity:.20; }
+      35%, 85% { opacity:.72; }
     }
   </style>
 
