@@ -1,25 +1,25 @@
+<h1 align="center">
+  <img src="assets/readme/hero.svg" alt="Open Monolith" width="560"><br>
+  Rangkern
+</h1>
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/logo-dark.svg">
-    <img src="assets/branding/logo-light.svg" alt="Rangkern Open Monolith" width="96" height="96">
-  </picture>
+  <strong>Local software inspection for developers and AI agents.</strong><br>
+  A lightweight Rust CLI and MCP server for scoped Git and MP4 inspection and offline integration verification.
 </p>
-<h1 align="center">Rangkern</h1>
-<p align="center"><strong>Local software inspection for developers and AI agents.</strong></p>
-<p align="center">A lightweight Rust CLI and MCP server for scoped Git and MP4 inspection, with offline tools for reviewing and verifying integrations.</p>
 <p align="center">
   <a href="https://github.com/NoCodingIssue/rangkern/releases/tag/v0.1.0"><img src="https://img.shields.io/badge/Developer%20Preview-v0.1.0-315C88?style=flat-square" alt="Developer Preview v0.1.0"></a>
   <a href="https://github.com/NoCodingIssue/rangkern/actions/workflows/preview-ci.yml"><img src="https://github.com/NoCodingIssue/rangkern/actions/workflows/preview-ci.yml/badge.svg?branch=main&amp;event=workflow_dispatch" alt="Developer Preview verification"></a>
   <a href="docs/COMPATIBILITY.md"><img src="https://img.shields.io/badge/Rust-1.100.1-111827?style=flat-square&amp;logo=rust&amp;logoColor=white" alt="Tested with Rust 1.100.1"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-111827?style=flat-square" alt="Apache 2.0 license"></a>
-</p>
-<p align="center">
+  <br>
   <a href="#quick-start">Quick Start</a> ·
   <a href="#documentation">Documentation</a> ·
   <a href="#benchmarks">Benchmarks</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#roadmap">Roadmap</a>
 </p>
+
+On matched Intel macOS Monterey workloads, Rangkern counted 10,000 Git index records in a median of **7.959 ms** versus **30.033 ms** for Git listing plus count, and read selected MP4 fields in **5.218 ms** versus **118.712 ms** for ffprobe. The classic MCP MP4 workflow used **37.9% fewer wire bytes** with `text-v1`. [Benchmark details](#benchmarks)
 
 ## What Rangkern solves
 
@@ -83,21 +83,21 @@ Start with `["mcp", "serve"]` for the two portable system tools. A separate `--m
 
 ## Benchmarks
 
-These historical measurements use matched workloads on Intel macOS Monterey 12.7.6. The one-shot medians cover 25 interleaved samples per workload after five warmups.
+These historical measurements use matched workloads on Intel macOS Monterey 12.7.6. The one-shot medians cover 25 interleaved samples per workload after five warmups. The animations illustrate the recorded results.
 
 ![Median wall time on the measured workloads. Git index count was 7.959 ms with Rangkern and 30.033 ms with Git. Selected MP4 fields took 5.218 ms with Rangkern and 118.712 ms with ffprobe.](assets/readme/benchmark-latency.svg)
 
 The 10,000-record Git fixture took **7.959 ms** with Rangkern and **30.033 ms** with Git listing plus count. The selected MP4 fields took **5.218 ms** with Rangkern and **118.712 ms** with ffprobe. These results apply to the documented fixtures and tool versions. [Method and comparisons](docs/COMPARATIVE_BENCHMARKS.md) · [Raw samples](benchmarks/results/phase7-output-workflows.json)
 
-![Classic MCP MP4 metadata workflow used 2,828,229 wire bytes with the standard profile and 1,757,229 with text-v1, a 37.9% reduction.](assets/readme/benchmark-mcp-wire.svg)
+![Classic MCP MP4 metadata workflow used 2,828,229 wire bytes with the standard profile and 1,757,229 with text-v1, a reduction of 1,071,000 bytes or 37.9 percent.](assets/readme/benchmark-mcp-wire.svg)
 
-**37.9%** was the largest measured wire-byte reduction across the tested MCP workloads. It came from the classic MP4 metadata workflow through discovery and 3,000 calls. The benchmark measured protocol bytes with zero model turns. Token and live provider usage savings remain unverified. [MCP measurement details](docs/TOKEN_EFFICIENCY.md)
+**37.9%** was the largest measured wire-byte reduction across the tested MCP workloads. The classic MP4 metadata workflow through discovery and 3,000 calls fell from **2,828,229** to **1,757,229** wire bytes, a difference of **1,071,000 bytes**. The benchmark measured protocol bytes with zero model turns. Token and live provider usage savings remain unverified. [MCP measurement details](docs/TOKEN_EFFICIENCY.md)
 
 ## Architecture
 
 ![CLI, host JSON v1, and MCP enter rangkern-cli. Rangkern-core provides registered native operations and a CLI-only offline workbench for SDK, generation, and registry checks.](assets/readme/architecture.svg)
 
-`rangkern-cli` handles arguments, machine-readable output, and protocol framing. `rangkern-core` handles typed dispatch, scoped native readers, and offline developer workflows. Host JSON v1 exposes the two system operations. MCP adds Git or MP4 tools according to the scope selected at launch. [Architecture reference](docs/ARCHITECTURE.md) · [MCP specification](docs/MCP_SPEC.md)
+`rangkern-cli` handles arguments, machine-readable output, and protocol framing. `rangkern-core` handles typed dispatch, scoped native readers, and offline developer workflows. Host JSON v1 exposes the two system operations. MCP adds Git or MP4 tools according to the scope selected at launch. The animation illustrates an MCP request to native dispatch and a separate CLI request to the offline workbench. [Architecture reference](docs/ARCHITECTURE.md) · [MCP specification](docs/MCP_SPEC.md)
 
 ## Platform verification
 

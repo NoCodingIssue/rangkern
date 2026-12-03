@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="104" viewBox="0 0 560 104" role="img" aria-labelledby="title">
+  <title id="title">Rangkern Open Monolith on a circuit grid</title>
+  <defs>
+    <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse">
+      <path class="grid" d="M14 0H0V14"/>
+    </pattern>
+    <radialGradient id="illumination">
+      <stop stop-color="#79A9DC" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#79A9DC" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="panel-clip"><rect width="560" height="104" rx="10"/></clipPath>
+  </defs>
+  <style>
+    svg { --accent:#315C88; --edge:#AEBCCA; --grid:#CDD8E2; }
+    .panel { fill:#F4F6F8; stroke:var(--edge); }
+    .grid { fill:none; stroke:var(--grid); stroke-width:.7; }
+    .trace { fill:none; stroke:var(--accent); stroke-width:1.2; opacity:.46; }
+    .node { fill:#F4F6F8; stroke:var(--accent); stroke-width:1.2; }
+    .mount { fill:#F4F6F8; stroke:var(--edge); }
+    .frame { fill:var(--accent); }
+    .monolith { fill:#111827; }
+    .packet { fill:var(--accent); opacity:0; }
+    .field { opacity:.55; }
+    @media (prefers-color-scheme: dark) {
+      svg { --accent:#79A9DC; --edge:#41536B; --grid:#293A51; }
+      .panel, .node { fill:#111827; }
+      .mount { fill:#172337; }
+      .monolith { fill:#E4EAF0; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .packet-left { animation: trace-left 1.8s .18s linear 1; }
+      .packet-right { animation: trace-right 1.8s .40s linear 1; }
+      .field { animation: energize 2.65s ease-in-out 1; }
+    }
+    @keyframes trace-left {
+      0% { opacity:0; transform:translate(0,0); }
+      12% { opacity:.9; }
+      33% { transform:translate(66px,0); }
+      50% { transform:translate(90px,-24px); }
+      85% { opacity:.9; }
+      100% { opacity:0; transform:translate(192px,-24px); }
+    }
+    @keyframes trace-right {
+      0% { opacity:0; transform:translate(0,0); }
+      12% { opacity:.9; }
+      33% { transform:translate(-66px,0); }
+      50% { transform:translate(-90px,24px); }
+      85% { opacity:.9; }
+      100% { opacity:0; transform:translate(-192px,24px); }
+    }
+    @keyframes energize {
+      0%, 100% { opacity:.55; }
+      58% { opacity:1; }
+    }
+  </style>
+  <g clip-path="url(#panel-clip)">
+    <rect class="panel" x=".5" y=".5" width="559" height="103" rx="9.5"/>
+    <rect x="12" y="10" width="536" height="84" rx="6" fill="url(#grid)" opacity=".65"/>
+    <ellipse class="field" cx="280" cy="52" rx="164" ry="66" fill="url(#illumination)"/>
+    <path class="trace" d="M32 66h66l24-24h102M52 30h44l16 16M126 80h32l14-14h52"/>
+    <path class="trace" d="M528 38h-66l-24 24H336M508 74h-44l-16-16M434 24h-32l-14 14h-52"/>
+    <circle class="node" cx="32" cy="66" r="3"/>
+    <circle class="node" cx="528" cy="38" r="3"/>
+    <circle class="packet packet-left" cx="32" cy="66" r="3.1"/>
+    <circle class="packet packet-right" cx="528" cy="38" r="3.1"/>
+    <path class="mount" d="M240 6h80l11 11v70l-11 11h-80l-11-11V17Z"/>
+    <g transform="translate(232 4) scale(.75)">
+      <path class="frame" d="M16 16 H112 L92 36 H36 V92 L16 112 Z"/>
+      <path class="frame" d="M112 48 V112 H48 L68 92 H92 V68 Z"/>
+      <path class="monolith" d="M48 48 H80 V80 H48 Z"/>
+    </g>
+  </g>
+</svg>

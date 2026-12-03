@@ -1,37 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 222" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="212" viewBox="0 0 480 212" role="img" aria-labelledby="title description">
   <title id="title">MCP wire bytes for one MP4 metadata workflow</title>
-  <desc id="description">Classic MCP through discovery and 3,000 calls transferred 2,828,229 bytes with the standard profile and 1,757,229 with text-v1. The reduction in wire bytes was 37.9 percent.</desc>
+  <desc id="description">Classic MCP through discovery and 3,000 calls transferred 2,828,229 bytes with the standard profile and 1,757,229 with text-v1, a reduction of 1,071,000 bytes or 37.9 percent.</desc>
+  <defs>
+    <pattern id="reclaimed" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path class="hatch" d="M-1 1L1 -1M0 6L6 0M5 7L7 5"/>
+    </pattern>
+  </defs>
   <style>
-    text { font: 19px system-ui, sans-serif; fill: #111827; }
-    .heading { font-size: 27px; font-weight: 700; }
-    .value { font: 18px ui-monospace, monospace; }
-    .muted { fill: #46586B; font-size: 17px; }
-    .panel { fill: #F4F6F8; stroke: #C3CDD7; }
-    .track { fill: #E4EBF1; }
-    .standard { fill: #8A9AAC; }
-    .text-profile, .delta { fill: #315C88; }
-    .delta { font-size: 24px; font-weight: 700; }
+    svg { --accent:#315C88; }
+    text { font:17px system-ui, sans-serif; fill:#111827; }
+    .heading { font-size:23px; font-weight:700; }
+    .delta { font-size:21px; font-weight:700; fill:var(--accent); }
+    .value { font:16px ui-monospace, monospace; }
+    .note { fill:#46586B; font-size:15px; }
+    .panel { fill:#F4F6F8; stroke:#C3CDD7; }
+    .track { fill:#E4EBF1; }
+    .standard { fill:#8A9AAC; }
+    .text-profile { fill:var(--accent); }
+    .hatch { fill:none; stroke:var(--accent); stroke-width:1; opacity:.42; }
     @media (prefers-color-scheme: dark) {
-      text { fill: #F4F6F8; }
-      .muted { fill: #C3CDD7; }
-      .panel { fill: #111827; stroke: #3B4C61; }
-      .track { fill: #243247; }
-      .text-profile, .delta { fill: #79A9DC; }
+      svg { --accent:#79A9DC; }
+      text { fill:#F4F6F8; }
+      .note { fill:#C3CDD7; }
+      .panel { fill:#111827; stroke:#41536B; }
+      .track { fill:#243247; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .text-profile {
+        transform-box:fill-box;
+        transform-origin:left center;
+        animation: compress 1.08s .35s cubic-bezier(.28, .65, .33, 1) both;
+      }
+      .saved { animation: uncover .48s .95s ease-out both; }
+    }
+    @keyframes compress {
+      from { transform:scaleX(1.609482316); }
+      to { transform:scaleX(1); }
+    }
+    @keyframes uncover {
+      from { opacity:0; }
+      to { opacity:1; }
     }
   </style>
 
-  <rect class="panel" x="0.5" y="0.5" width="639" height="221" rx="12"/>
-  <text class="heading" x="30" y="45">MCP workflow wire bytes</text>
-  <text class="delta" x="610" y="45" text-anchor="end">−37.9%</text>
-  <text class="muted" x="30" y="73">Classic MCP · MP4 metadata · discovery + 3,000 calls</text>
+  <rect class="panel" x=".5" y=".5" width="479" height="211" rx="10"/>
+  <text class="heading" x="20" y="38">MCP workflow wire bytes</text>
+  <text class="delta" x="460" y="38" text-anchor="end">−37.9%</text>
+  <text class="note" x="20" y="64">Classic MCP · MP4 metadata · discovery + 3,000 calls</text>
 
-  <text x="30" y="132">Standard</text>
-  <rect class="track" x="164" y="115" width="306" height="20" rx="3"/>
-  <rect class="standard" x="164" y="115" width="306" height="20" rx="3"/>
-  <text class="value" x="610" y="132" text-anchor="end">2,828,229 B</text>
+  <text x="20" y="109">Standard</text>
+  <rect class="standard" x="110" y="94" width="228" height="18" rx="3"/>
+  <text class="value" x="460" y="109" text-anchor="end">2,828,229 B</text>
 
-  <text x="30" y="177">text-v1</text>
-  <rect class="track" x="164" y="160" width="306" height="20" rx="3"/>
-  <rect class="text-profile" x="164" y="160" width="190.12" height="20" rx="3"/>
-  <text class="value" x="610" y="177" text-anchor="end">1,757,229 B</text>
+  <text x="20" y="147">text-v1</text>
+  <rect class="track" x="110" y="132" width="228" height="18" rx="3"/>
+  <rect class="saved" x="251.660" y="132" width="86.340" height="18" rx="3" fill="url(#reclaimed)"/>
+  <rect class="text-profile" x="110" y="132" width="141.660" height="18" rx="3"/>
+  <text class="value" x="460" y="147" text-anchor="end">1,757,229 B</text>
+  <text class="note" x="110" y="182">1,071,000 fewer wire bytes</text>
 </svg>

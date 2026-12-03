@@ -1,50 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="396" viewBox="0 0 480 396" role="img" aria-labelledby="title description">
   <title id="title">Rangkern command and protocol architecture</title>
-  <desc id="description">CLI, host JSON v1, and MCP over stdio enter rangkern-cli. Rangkern-core implements registered native operations and CLI-only offline SDK, generator, and registry workflows. Git and MP4 use launcher-selected scope.</desc>
+  <desc id="description">CLI, host JSON v1, and MCP over stdio enter rangkern-cli. Host JSON v1 exposes system operations. MCP adds Git or MP4 using launcher-selected Unix scope. Rangkern-core handles native dispatch and offline SDK, generation, and registry workflows through the CLI.</desc>
+  <defs>
+    <radialGradient id="core-field">
+      <stop stop-color="#79A9DC" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#79A9DC" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="core-clip"><rect x="16" y="236" width="448" height="144" rx="8"/></clipPath>
+  </defs>
   <style>
-    text { font: 19px system-ui, sans-serif; fill: #111827; }
-    .heading { font-size: 27px; font-weight: 700; }
-    .label { font-weight: 650; }
-    .mono { font: 21px ui-monospace, monospace; font-weight: 650; }
-    .muted { fill: #46586B; font-size: 17px; }
-    .panel { fill: #F4F6F8; stroke: #C3CDD7; }
-    .node { fill: #FFFFFF; stroke: #C3CDD7; }
-    .core { fill: #E8EFF6; stroke: #C3CDD7; }
-    .flow { fill: none; stroke: #315C88; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    svg { --accent:#315C88; --border:#C3CDD7; }
+    text { font:17px system-ui, sans-serif; fill:#111827; }
+    .heading { font-size:24px; font-weight:700; }
+    .label { font-weight:650; }
+    .mono { font:19px ui-monospace, monospace; font-weight:650; }
+    .note { fill:#46586B; font-size:15px; }
+    .note.only { fill:var(--accent); font-weight:700; }
+    .panel { fill:#F4F6F8; stroke:var(--border); }
+    .node { fill:#FFFFFF; stroke:var(--border); }
+    .core { fill:#E8EFF6; stroke:var(--border); }
+    .flow, .packet { fill:none; stroke:var(--accent); stroke-linecap:round; stroke-linejoin:round; }
+    .flow { stroke-width:1.5; opacity:.77; }
+    .packet { opacity:0; stroke-width:3.7; stroke-dasharray:.13 1; }
+    .field { opacity:.20; }
     @media (prefers-color-scheme: dark) {
-      text { fill: #F4F6F8; }
-      .muted { fill: #C3CDD7; }
-      .panel { fill: #111827; stroke: #3B4C61; }
-      .node { fill: #172337; stroke: #3B4C61; }
-      .core { fill: #1D2B40; stroke: #3B4C61; }
-      .flow { stroke: #79A9DC; }
+      svg { --accent:#79A9DC; --border:#41536B; }
+      text { fill:#F4F6F8; }
+      .note { fill:#C3CDD7; }
+      .panel { fill:#111827; }
+      .node { fill:#172337; }
+      .core { fill:#1D2B40; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .native-in { animation: transit .71s .18s linear 1; }
+      .native-out { animation: transit .50s .97s linear 1; }
+      .offline-in { animation: transit .71s 1.69s linear 1; }
+      .offline-out { animation: transit .50s 2.49s linear 1; }
+      .mcp-port { animation: signal .56s .05s ease-in-out 1; }
+      .cli-port { animation: signal .56s 1.54s ease-in-out 1; }
+      .framing { animation: signal .55s .69s ease-in-out 1, signal .55s 2.21s ease-in-out 1; }
+      .native-node { animation: signal .73s 1.32s ease-in-out 1; }
+      .offline-node { animation: signal .73s 2.84s ease-in-out 1; }
+      .field { animation: illuminate .84s 1.16s ease-in-out 1, illuminate .84s 2.68s ease-in-out 1; }
+    }
+    @keyframes transit {
+      0% { opacity:0; stroke-dashoffset:.13; }
+      14% { opacity:1; }
+      86% { opacity:1; }
+      100% { opacity:0; stroke-dashoffset:-1; }
+    }
+    @keyframes signal {
+      0%, 100% { stroke:var(--border); stroke-width:1; }
+      50% { stroke:var(--accent); stroke-width:1.9; }
+    }
+    @keyframes illuminate {
+      0%, 100% { opacity:.20; }
+      55% { opacity:.85; }
     }
   </style>
 
-  <rect class="panel" x="0.5" y="0.5" width="639" height="389" rx="12"/>
-  <text class="heading" x="30" y="45">Command and protocol paths</text>
-
+  <rect class="panel" x=".5" y=".5" width="479" height="395" rx="10"/>
+  <text class="heading" x="20" y="37">Command and protocol paths</text>
   <g text-anchor="middle">
-    <rect class="node" x="30" y="70" width="180" height="46" rx="6"/>
-    <rect class="node" x="230" y="70" width="180" height="46" rx="6"/>
-    <rect class="node" x="430" y="70" width="180" height="46" rx="6"/>
-    <text class="label" x="120" y="100">CLI</text>
-    <text class="label" x="320" y="100">Host JSON v1</text>
-    <text class="label" x="520" y="100">MCP stdio</text>
+    <rect class="node cli-port" x="16" y="56" width="136" height="50" rx="6"/>
+    <rect class="node" x="172" y="56" width="136" height="50" rx="6"/>
+    <rect class="node mcp-port" x="328" y="56" width="136" height="50" rx="6"/>
+    <text class="label" x="84" y="78">CLI</text>
+    <text class="label" x="240" y="78">Host JSON v1</text>
+    <text class="label" x="396" y="78">MCP stdio</text>
+    <text class="note" x="84" y="97">Native + offline</text>
+    <text class="note" x="240" y="97">System only</text>
+    <text class="note" x="396" y="97">System + scope</text>
 
-    <path class="flow" d="M120 116v18h400v-18M320 116v34m-5-5 5 5 5-5"/>
-    <rect class="node" x="30" y="152" width="580" height="62" rx="6"/>
-    <text class="mono" x="320" y="178">rangkern-cli</text>
-    <text class="muted" x="320" y="201">Arguments · JSON output · protocol framing</text>
+    <path class="flow" d="M84 106v19h312v-19M240 106v45m-5-5 5 5 5-5"/>
+    <path class="packet native-in" pathLength="1" d="M396 106v19H240v26"/>
+    <path class="packet offline-in" pathLength="1" d="M84 106v19h156v26"/>
+    <rect class="node framing" x="16" y="153" width="448" height="62" rx="6"/>
+    <text class="mono" x="240" y="180">rangkern-cli</text>
+    <text class="note" x="240" y="202">Arguments · JSON output · protocol framing</text>
 
-    <path class="flow" d="M320 214v18m-5-5 5 5 5-5"/>
-    <rect class="core" x="30" y="234" width="580" height="130" rx="6"/>
-    <text class="mono" x="320" y="262">rangkern-core</text>
-    <rect class="node" x="45" y="276" width="265" height="72" rx="6"/>
-    <rect class="node" x="330" y="276" width="265" height="72" rx="6"/>
-    <text class="label" x="177.5" y="302">Native dispatch</text>
-    <text class="muted" x="177.5" y="329">System · scoped Git and MP4</text>
-    <text class="label" x="462.5" y="302">Offline workbench</text>
-    <text class="muted" x="462.5" y="329">SDK · generator · registry via CLI</text>
+    <rect class="core" x="16" y="236" width="448" height="144" rx="8"/>
+    <ellipse class="field" cx="240" cy="281" rx="232" ry="84" fill="url(#core-field)" clip-path="url(#core-clip)"/>
+    <text class="mono" x="240" y="261">rangkern-core</text>
+    <path class="flow" d="M130 215v66m-5-5 5 5 5-5M350 215v66m-5-5 5 5 5-5"/>
+    <path class="packet native-out" pathLength="1" d="M130 215v66"/>
+    <path class="packet offline-out" pathLength="1" d="M350 215v66"/>
+    <rect class="node native-node" x="28" y="283" width="204" height="81" rx="6"/>
+    <rect class="node offline-node" x="248" y="283" width="204" height="81" rx="6"/>
+    <text class="label" x="130" y="308">Native dispatch</text>
+    <text class="note" x="130" y="331">System · Git · MP4</text>
+    <text class="note" x="130" y="351">Git / MP4 require scope</text>
+    <text class="label" x="350" y="308">Offline workbench</text>
+    <text class="note" x="350" y="331">SDK · generator · registry</text>
+    <text class="note only" x="350" y="351">CLI only</text>
   </g>
 </svg>
