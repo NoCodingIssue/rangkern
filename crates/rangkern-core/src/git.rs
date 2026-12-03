@@ -7,6 +7,13 @@ use serde::Serialize;
 
 mod index;
 pub use index::{IndexQuery, IndexReport, index_info};
+#[cfg_attr(
+    not(any(unix, test)),
+    allow(
+        dead_code,
+        reason = "the generated API is portable and native index execution requires Unix"
+    )
+)]
 mod generated_count {
     include!(concat!(env!("OUT_DIR"), "/registered_git_index_count.rs"));
 }
