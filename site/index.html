@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Rangkern is a lightweight Rust CLI and MCP server for read-only, launcher-scoped Git and MP4 inspection and offline integration verification.">
+  <title>Rangkern | Scoped Git and MP4 Inspection for Developers and AI Agents</title>
+  <link rel="canonical" href="https://nocodingissue.github.io/rangkern/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rangkern">
+  <meta property="og:title" content="Rangkern | Scoped Git and MP4 Inspection">
+  <meta property="og:description" content="A lightweight Rust CLI and MCP server for launcher-scoped Git and MP4 inspection and offline integration verification. Source-only Developer Preview.">
+  <meta property="og:url" content="https://nocodingissue.github.io/rangkern/">
+  <meta property="og:image" content="https://nocodingissue.github.io/rangkern/social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rangkern Open Monolith beside Local inspection, scoped for agents. Version 0.1.0 Developer Preview.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rangkern | Scoped Git and MP4 Inspection">
+  <meta name="twitter:description" content="A lightweight Rust CLI and MCP server for scoped software inspection and offline integration verification.">
+  <meta name="twitter:image" content="https://nocodingissue.github.io/rangkern/social-card.png">
+  <meta name="twitter:image:alt" content="Rangkern Open Monolith beside Local inspection, scoped for agents. Version 0.1.0 Developer Preview.">
+  <link rel="icon" href="assets/branding/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="landing.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "Rangkern",
+    "description": "A lightweight Rust CLI and MCP server for launcher-scoped Git and MP4 inspection and offline integration verification.",
+    "url": "https://nocodingissue.github.io/rangkern/",
+    "codeRepository": "https://github.com/NoCodingIssue/rangkern",
+    "programmingLanguage": "Rust",
+    "version": "0.1.0",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "image": "https://nocodingissue.github.io/rangkern/social-card.png"
+  }
+  </script>
+  <script src="landing.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell topbar">
+      <a class="wordmark" href="#main">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/branding/logo-dark.svg">
+          <img src="assets/branding/logo-light.svg" alt="" width="30" height="30">
+        </picture>
+        Rangkern
+      </a>
+      <nav aria-label="On this page">
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#architecture">Architecture</a>
+        <a href="https://github.com/NoCodingIssue/rangkern#documentation">Documentation</a>
+        <a href="https://github.com/NoCodingIssue/rangkern">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="title">
+      <div class="hero-copy">
+        <p class="eyebrow">v0.1.0 Developer Preview</p>
+        <h1 id="title">Local inspection.<br><span>Scoped for agents.</span></h1>
+        <p class="lead">A lightweight Rust CLI and MCP server for read-only Git and MP4 inspection, with offline tools to review and verify integrations.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/NoCodingIssue/rangkern/releases/tag/v0.1.0">Developer Preview release</a>
+          <a class="button" href="https://github.com/NoCodingIssue/rangkern/blob/main/docs/QUICKSTART.md">Quick Start</a>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="motion-figure hero-mark" data-motion-source="assets/readme/hero.svg">
+          <picture class="mark-fallback">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/branding/logo-dark.svg">
+            <img src="assets/branding/logo-light.svg" alt="Rangkern Open Monolith" width="72" height="72">
+          </picture>
+        </div>
+        <div class="cli-example">
+          <p class="eyebrow">Portable system operation</p>
+          <code>rangkern run system.info --json</code>
+        </div>
+        <p class="hero-note">Launch-scoped native tools on Unix. Portable CLI and MCP system tools on Windows.</p>
+      </div>
+    </section>
+
+    <section class="shell story" id="benchmarks" aria-labelledby="latency-title">
+      <div class="story-copy">
+        <p class="eyebrow">Benchmark · wall time</p>
+        <h2 id="latency-title">Two matched native reads</h2>
+        <p>Measured on Intel macOS Monterey 12.7.6. These medians cover 25 interleaved samples per workload after five warmups.</p>
+        <dl class="metrics">
+          <div>
+            <dt>Git index count · 10,000 records</dt>
+            <dd><strong>7.959 ms</strong> Rangkern <span>vs. 30.033 ms Git + count</span></dd>
+          </div>
+          <div>
+            <dt>Selected MP4 header fields</dt>
+            <dd><strong>5.218 ms</strong> Rangkern <span>vs. 118.712 ms ffprobe</span></dd>
+          </div>
+        </dl>
+        <a class="text-link" href="https://github.com/NoCodingIssue/rangkern/blob/main/docs/COMPARATIVE_BENCHMARKS.md">Method and raw evidence</a>
+      </div>
+      <figure class="visual">
+        <div class="motion-figure latency" data-motion-source="assets/readme/benchmark-latency.svg">
+          <div class="static-graphic">
+            <p>Median wall time</p>
+            <div class="static-bars">
+              <span>Git index count · 0–32 ms</span>
+              <i class="bar" style="--fraction:24.8704%" aria-hidden="true"></i>
+              <i class="bar comparison" style="--fraction:93.8524%" aria-hidden="true"></i>
+              <span>MP4 header fields · 0–120 ms</span>
+              <i class="bar" style="--fraction:4.3482%" aria-hidden="true"></i>
+              <i class="bar comparison" style="--fraction:98.9263%" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+        <figcaption>Each workload uses its own zero-based scale.</figcaption>
+      </figure>
+    </section>
+
+    <section class="shell story wire-story" id="wire-bytes" aria-labelledby="wire-title">
+      <div class="story-copy">
+        <p class="eyebrow">Benchmark · MCP wire bytes</p>
+        <h2 id="wire-title">A smaller reply profile</h2>
+        <p>The classic MCP MP4 metadata workflow covered discovery and 3,000 calls. Standard used <strong>2,828,229</strong> wire bytes and <code>text-v1</code> used <strong>1,757,229</strong>.</p>
+        <p class="wire-stat"><strong>37.9%</strong> <span>fewer wire bytes<br>1,071,000 bytes removed</span></p>
+        <p>This was the largest observed reduction across the tested workflows. The run had zero model turns. Token and live provider usage savings remain unverified.</p>
+        <a class="text-link" href="https://github.com/NoCodingIssue/rangkern/blob/main/docs/TOKEN_EFFICIENCY.md">MCP measurement details</a>
+      </div>
+      <figure class="visual">
+        <div class="motion-figure wire" data-motion-source="assets/readme/benchmark-mcp-wire.svg">
+          <div class="static-graphic">
+            <p>Classic MCP · MP4 metadata</p>
+            <div class="static-bars">
+              <span>Standard</span>
+              <i class="bar comparison" style="--fraction:100%" aria-hidden="true"></i>
+              <span>text-v1</span>
+              <i class="bar" style="--fraction:62.1318%" aria-hidden="true"></i>
+            </div>
+          </div>
+        </div>
+        <figcaption>Recorded protocol bytes for one workload.</figcaption>
+      </figure>
+    </section>
+
+    <section class="shell story" id="architecture" aria-labelledby="architecture-title">
+      <div class="story-copy">
+        <p class="eyebrow">Architecture</p>
+        <h2 id="architecture-title">Scope at launch</h2>
+        <p><code>rangkern-cli</code> handles command arguments, JSON, and protocol framing. <code>rangkern-core</code> handles registered native reads and offline verification.</p>
+        <ul class="paths">
+          <li><strong>Host JSON v1</strong> exposes the two system operations.</li>
+          <li><strong>MCP stdio</strong> adds Git or MP4 tools for the Unix resource selected at launch.</li>
+          <li><strong>CLI</strong> also reaches the offline SDK, generator, and registry workflows.</li>
+        </ul>
+        <a class="text-link" href="https://github.com/NoCodingIssue/rangkern/blob/main/docs/ARCHITECTURE.md">Architecture reference</a>
+      </div>
+      <figure class="visual">
+        <div class="motion-figure architecture" data-motion-source="assets/readme/architecture.svg">
+          <div class="static-graphic static-flow">
+            <p>CLI · Host JSON v1 · MCP</p>
+            <p>rangkern-cli</p>
+            <p>rangkern-core</p>
+            <p>Native dispatch · CLI-only offline workbench</p>
+          </div>
+        </div>
+        <figcaption>Illustrated request paths. The offline workbench is CLI-only.</figcaption>
+      </figure>
+    </section>
+
+    <section class="shell scope" id="preview-scope" aria-labelledby="scope-title">
+      <div>
+        <p class="eyebrow">Developer Preview</p>
+        <h2 id="scope-title">What the release covers</h2>
+      </div>
+      <div class="scope-copy">
+        <p>The source-only v0.1.0 release passed <a href="https://github.com/NoCodingIssue/rangkern/actions/runs/47056479787">five native CI jobs</a>. On Windows, scoped Git and MP4 access and local registry verification fail closed. The system tools and bundled registry metadata remain available.</p>
+        <p>The process retains the launching account’s ordinary OS permissions. Blender and document connectors are fixtures. External executable adapters and production application control remain disabled.</p>
+        <a class="text-link" href="https://github.com/NoCodingIssue/rangkern/blob/main/docs/RELEASE_SCOPE.md">Full preview scope</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span>Rangkern · Apache-2.0</span>
+      <nav aria-label="Further reading">
+        <a href="https://github.com/NoCodingIssue/rangkern">Source</a>
+        <a href="https://github.com/NoCodingIssue/rangkern/blob/main/docs/README_STATIC.md">Static figures</a>
+        <a href="https://github.com/NoCodingIssue/rangkern/issues/new">Report an issue</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
